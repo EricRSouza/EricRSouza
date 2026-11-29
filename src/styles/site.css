@@ -2309,8 +2309,8 @@ th:first-child {
 }
 
 .pbi-frame {
-  /* Clips Microsoft's 36px Publish-to-Web logo/page bar while keeping the zoom bar above it. */
-  --pbi-footer-crop: 38px;
+  /* Clips Microsoft's Publish-to-Web bottom logo/page bar (~36px) and zoom bar (~24px). */
+  --pbi-footer-crop: 62px;
   position: relative;
   display: grid;
   place-items: center;
