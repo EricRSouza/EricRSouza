@@ -4,18 +4,18 @@ description: Modelagem star schema, lógica de cross-sell, simulação de cenár
 date: 2026-10-15
 type: project
 kicker: Power BI · Demo Interativa
-metric: 4 visões
+metric: 8 visões
 metricLabel: contexto unificado de filtros
 tags: [Power BI, DAX, Cross-sell, Modelagem semântica]
 featured: true
 cover: finance
 media:
   kind: powerbi
-  src: https://app.powerbi.com/view?r=eyJrIjoiMjlmNWNiZmYtYTJkYS00YWU1LTgyMGUtMmQxOTYwODg3NWU1IiwidCI6IjIwNDkwMDFhLTIyMGMtNDQ3ZC1iZmMyLTBiZjU4MTIwZTIyZSJ9
+  src: https://app.powerbi.com/view?r=eyJrIjoiNjQ3OTBiNTAtNWM0ZC00MWVlLWJhZGYtZWY0M2I0ZjE0ZWViIiwidCI6IjIwNDkwMDFhLTIyMGMtNDQ3ZC1iZmMyLTBiZjU4MTIwZTIyZSJ9
 glance:
   - [Tipo, Relatório público clicável]
   - [Arquitetura, Star schema · Parâmetros What-If · DAX]
-  - [Escopo, Finanças · Equipes · Simulação · Cross-sell]
+  - [Escopo, Geral · Continental · Vendedores · Comparativa · Temporal · Simulador · Cross-sell]
   - [Base, Dados sintéticos (demo aberta)]
 ---
 
@@ -25,10 +25,10 @@ Como projetos corporativos reais não podem ser incorporados publicamente por co
 
 ## Decisões de modelagem e DAX
 
-- **Esquema estrela com contexto sincronizado.** Dimensões conformadas (Calendário, Produtos, Clientes e Equipes) filtram as tabelas fato em direção única, garantindo que o mesmo recorte de período, linha de produto ou vendedor produza números consistentes nas quatro páginas.
-- **Análise financeira e de margem.** Comparação de faturamento, custo e rentabilidade por linha de produto e área para localizar onde há volume sem retorno.
+- **Esquema estrela com contexto sincronizado.** Dimensões conformadas (Calendário, Produtos, Clientes e Equipes) filtram as tabelas fato em direção única, garantindo que o mesmo recorte de período, país, linha de produto ou vendedor produza números consistentes nas oito páginas.
+- **Visão geral, continental e temporal.** Evolução mensal de venda bruta, receita líquida, margem, ticket médio, sazonalidade e comparativos entre mercados e períodos.
 - **Desempenho por vendedor e equipe.** Ranking e distribuição de metas preservando contexto de carteira para diferenciar performance individual de mix de produtos.
-- **Simulação "e se" (What-If).** Parâmetros dinâmicos em DAX para testar variações de preço, volume e custo antes de tomar uma decisão comercial.
-- **Matriz de cross-sell.** Identificação de produtos comprados em conjunto e clientes ativos sem penetração em linhas complementares.
+- **Simulador "e se" (What-If).** Parâmetros dinâmicos em DAX para testar variações de preço, volume e custo antes de tomar uma decisão comercial.
+- **Cross-sell e Cross-sell Anual.** Identificação de produtos comprados em conjunto e clientes ativos sem penetração em linhas complementares ao longo dos anos.
 
 <Note>Este relatório utiliza dados sintéticos para permitir navegação livre em ambiente público. Ele demonstra estrutura de modelo, medidas DAX e design de interação sem expor informações de clientes reais.</Note>

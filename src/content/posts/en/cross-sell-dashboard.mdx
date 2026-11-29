@@ -4,18 +4,18 @@ description: Star-schema modeling, cross-sell basket logic, what-if simulation, 
 date: 2026-10-15
 type: project
 kicker: Power BI · Interactive Demo
-metric: 4 views
+metric: 8 views
 metricLabel: unified filter context
 tags: [Power BI, DAX, Cross-sell, Semantic modeling]
 featured: true
 cover: finance
 media:
   kind: powerbi
-  src: https://app.powerbi.com/view?r=eyJrIjoiMjlmNWNiZmYtYTJkYS00YWU1LTgyMGUtMmQxOTYwODg3NWU1IiwidCI6IjIwNDkwMDFhLTIyMGMtNDQ3ZC1iZmMyLTBiZjU4MTIwZTIyZSJ9
+  src: https://app.powerbi.com/view?r=eyJrIjoiNjQ3OTBiNTAtNWM0ZC00MWVlLWJhZGYtZWY0M2I0ZjE0ZWViIiwidCI6IjIwNDkwMDFhLTIyMGMtNDQ3ZC1iZmMyLTBiZjU4MTIwZTIyZSJ9
 glance:
   - [Format, Public clickable report]
   - [Architecture, Star schema · What-If parameters · DAX]
-  - [Scope, Finance · Sales teams · Simulation · Cross-sell]
+  - [Scope, Overview · Continental · Sales Reps · Comparison · Time Series · Simulator · Cross-sell]
   - [Dataset, Synthetic data (open demo)]
 ---
 
@@ -25,10 +25,10 @@ Because enterprise client dashboards cannot be embedded publicly under NDA, this
 
 ## Modeling and DAX decisions
 
-- **Star schema with unified cross-page context.** Conformed dimensions (Calendar, Products, Customers, Sales Teams) filter fact tables single-directionally so every slice of period, product line, or rep stays reconciled across all four views.
-- **Financial & margin breakdown.** Revenue, cost, and profitability across product lines and areas to expose high-volume, low-return segments.
+- **Star schema with unified cross-page context.** Conformed dimensions (Calendar, Products, Customers, Sales Teams) filter fact tables single-directionally so every slice of period, country, product line, or rep stays reconciled across all eight views.
+- **Overview, continental & time-series analysis.** Gross sales, net revenue, profit margin, average ticket, seasonality, and period-over-period market comparisons.
 - **Sales team performance.** Rep and team benchmarks preserving account context to separate execution from product mix.
-- **What-if simulation.** Dynamic DAX parameters to stress-test price, volume, and cost assumptions before committing commercially.
-- **Cross-sell opportunities.** Co-purchase patterns highlighting active accounts missing complementary product lines.
+- **What-if simulator.** Dynamic DAX parameters to stress-test price, volume, and cost assumptions before committing commercially.
+- **Cross-sell & annual cross-sell.** Co-purchase patterns highlighting active accounts missing complementary product lines over time.
 
 <Note>This report runs on synthetic data so anyone can interact with it openly. It demonstrates semantic structure, DAX measures, and interaction design without exposing real client data.</Note>
