@@ -11,6 +11,7 @@ import { ui } from '../i18n';
     data-pt-text={ui.pt.notFoundText}
     data-pt-home="Voltar ao início"
     data-pt-cases="Ver estudos de caso"
+    data-pt-nav-home={ui.pt.nav.home}
     data-pt-nav-projects={ui.pt.nav.projects}
     data-pt-nav-blog={ui.pt.nav.blog}
     data-pt-nav-about={ui.pt.nav.about}
@@ -72,6 +73,7 @@ import { ui } from '../i18n';
 
       // Update header navigation destinations & labels to PT so chrome matches body language.
       const navMap: Record<string, { label?: string; href: string }> = {
+        home: { label: root.dataset.ptNavHome, href: '/pt/' },
         projects: { label: root.dataset.ptNavProjects, href: '/pt/projects/' },
         blog: { label: root.dataset.ptNavBlog, href: '/pt/blog/' },
         about: { label: root.dataset.ptNavAbout, href: '/pt/about/' },

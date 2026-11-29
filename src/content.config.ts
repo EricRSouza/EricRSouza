@@ -30,7 +30,7 @@ const posts = defineCollection({
     /** Context line paired with `metric` (e.g. "mais rápido" / "em 3 meses"). */
     metricLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    /** Shown in "Selected cases" (projects) or "From the Lab" (articles) on the home page. */
+    /** Shown in "Selected cases" (projects) or "From the blog" (articles) on the home page. */
     featured: z.boolean().default(false),
     /** Editorial/architectural diagram used on case cards and case pages. */
     cover: z.enum(['performance', 'cashback', 'finance', 'explorer']).optional(),

@@ -10,13 +10,13 @@ export function ProjectVisual({ kind, locale }: { kind: VisualKind; locale: Loca
     return (
       <div className="case-visual is-dark" aria-hidden="true">
         <div className="visual-bar-header">
-          <span>{pt ? 'BEES · MODELO SEMÂNTICO & DAX' : 'BEES · SEMANTIC MODEL & DAX'}</span>
-          <span>VertiPaq / Gold</span>
+          <span>POWER BI · PERFORMANCE & DAX</span>
+          <span>Calculation Groups</span>
         </div>
         <div className="perf-diagram">
           <div className="perf-row">
             <div className="perf-row-top">
-              <span>{pt ? 'Antes — iteradores na tabela fato' : 'Before — row iterators on fact table'}</span>
+              <span>{pt ? 'Antes — DAX redundante e tabelas virtuais' : 'Before — redundant DAX & virtual tables'}</span>
               <strong>100%</strong>
             </div>
             <div className="perf-track">
@@ -25,7 +25,7 @@ export function ProjectVisual({ kind, locale }: { kind: VisualKind; locale: Loca
           </div>
           <div className="perf-row">
             <div className="perf-row-top">
-              <span>{pt ? 'Depois — star schema + DAX colunar' : 'After — star schema + columnar DAX'}</span>
+              <span>{pt ? 'Depois — refatoração DAX + Calculation Groups' : 'After — DAX refactor + Calculation Groups'}</span>
               <strong>~3.2%</strong>
             </div>
             <div className="perf-track">
@@ -34,7 +34,7 @@ export function ProjectVisual({ kind, locale }: { kind: VisualKind; locale: Loca
           </div>
           <div className="perf-factor">
             <strong>31×</strong>
-            <span>{pt ? 'mais rápido no tempo de resposta' : 'faster query response time'}</span>
+            <span>{pt ? 'até 31× mais rápido no carregamento' : 'up to 31× faster load time'}</span>
           </div>
         </div>
         <span className="visual-caption">
@@ -78,7 +78,7 @@ export function ProjectVisual({ kind, locale }: { kind: VisualKind; locale: Loca
           </div>
         </div>
         <span className="visual-caption">
-          {pt ? 'Operação anonimizada · controles recorrentes ativos' : 'Anonymized operation · recurring checks active'}
+          {pt ? 'Auditoria de benefícios · controles recorrentes ativos' : 'Benefits audit · recurring checks active'}
         </span>
       </div>
     );
