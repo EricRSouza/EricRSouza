@@ -1,7 +1,7 @@
 ---
 /**
- * Unified archive ("Lab", `/blog/` and `/pt/blog/`): cases, articles and notes, filterable by type and tag.
- * Topic chip row stays hidden on compact archives (< 5 items) unless a tag filter is active in the URL.
+ * Unified archive ("Blog", `/blog/` and `/pt/blog/`): cases, articles and notes.
+ * Top filters stay compact (Type only); tags on each card are clickable and surface a single removable pill when active.
  */
 import Base from '../layouts/Base.astro';
 import { postTypes } from '../content.config';
@@ -16,11 +16,8 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await getPosts(lang);
 const usedTypes = postTypes.filter((type) => posts.some((p) => p.data.type === type));
-const tags = [...new Map(posts.flatMap((p) => p.data.tags).map((tag) => [tagKey(tag), tag])).entries()].sort((a, b) =>
-  a[1].localeCompare(b[1]),
-);
+const tagLabels = Object.fromEntries(posts.flatMap((p) => p.data.tags).map((tag) => [tagKey(tag), tag]));
 const blog = path(lang, '/blog/');
-const showTopicRowByDefault = posts.length >= 5;
 ---
 
 <Base lang={lang} title={t.blogTitle} description={t.blogIntro} alternate={path(lang === 'en' ? 'pt' : 'en', '/blog/')} current="blog">
@@ -29,7 +26,9 @@ const showTopicRowByDefault = posts.length >= 5;
     data-lang={lang}
     data-count-one={t.resultsCount(1)}
     data-count-many={t.resultsCount(0).replace('0', '{n}')}
-    data-show-topics={String(showTopicRowByDefault)}
+    data-topic-prefix={t.filterGroupTopic}
+    data-remove-topic-label={t.removeTopicFilter}
+    data-tag-labels={JSON.stringify(tagLabels)}
   >
     <div class="page-intro">
       <h1>{t.blogTitle}</h1>
@@ -73,33 +72,16 @@ const showTopicRowByDefault = posts.length >= 5;
           </div>
         )
       }
-      {
-        tags.length > 0 && (
-          <div class="filter-row" data-tag-row hidden={!showTopicRowByDefault}>
-            <span class="filter-group-label" id="filter-topic-label">{t.filterGroupTopic}</span>
-            <ul class="chips tags" aria-labelledby="filter-topic-label">
-              {tags.map(([key, label]) => (
-                <li>
-                  <a
-                    href={`${blog}?tag=${key}`}
-                    data-filter="tag"
-                    data-value={key}
-                    data-track="feed_filter"
-                    data-track-filter-type="tag"
-                    data-track-filter-value={key}
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
     </div>
 
     <div class="feed-toolbar">
-      <span role="status" aria-live="polite" data-feed-status>{t.resultsCount(posts.length)}</span>
+      <div class="feed-toolbar-meta">
+        <span role="status" aria-live="polite" data-feed-status>{t.resultsCount(posts.length)}</span>
+        <button type="button" class="active-tag-pill" data-active-tag hidden>
+          <span data-active-tag-label></span>
+          <span class="active-tag-dismiss" aria-hidden="true">×</span>
+        </button>
+      </div>
       <button type="button" class="clear-filter-btn" data-clear-filters hidden>{t.clearFilters}</button>
     </div>
 
@@ -121,7 +103,21 @@ const showTopicRowByDefault = posts.length >= 5;
                 {
                   post.data.tags.length > 0 && (
                     <div class="case-tags" style="margin-block-start: 0;">
-                      {post.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}
+                      {post.data.tags.slice(0, 3).map((tag) => {
+                        const key = tagKey(tag);
+                        return (
+                          <a
+                            href={`${blog}?tag=${key}`}
+                            data-filter="tag"
+                            data-value={key}
+                            data-track="feed_filter"
+                            data-track-filter-type="tag"
+                            data-track-filter-value={key}
+                          >
+                            {tag}
+                          </a>
+                        );
+                      })}
                     </div>
                   )
                 }
@@ -140,15 +136,22 @@ const showTopicRowByDefault = posts.length >= 5;
 </Base>
 
 <script>
-  // Applies ?type= and ?tag= filters, updates visible count + clear button, and preserves query on PT/EN switch.
+  // Applies ?type= and ?tag= filters, toggles the removable topic pill, and preserves ?type= on EN/PT switch.
+  const feedEl = document.querySelector<HTMLElement>('.feed');
+  const tagLabels: Record<string, string> = (() => {
+    try {
+      return JSON.parse(feedEl?.dataset.tagLabels ?? '{}');
+    } catch {
+      return {};
+    }
+  })();
+
   function apply() {
-    const feed = document.querySelector<HTMLElement>('.feed');
-    if (!feed) return;
+    if (!feedEl) return;
     const params = new URLSearchParams(location.search);
     const type = params.get('type') ?? '';
     const tag = params.get('tag') ?? '';
-    const hasFilter = Boolean(type || tag);
-    const articles = [...feed.querySelectorAll<HTMLElement>('.blog-list > article')];
+    const articles = [...feedEl.querySelectorAll<HTMLElement>('.blog-list > article')];
     let visible = 0;
 
     for (const item of articles) {
@@ -158,45 +161,38 @@ const showTopicRowByDefault = posts.length >= 5;
       if (show) visible++;
     }
 
-    const availableTags = new Set<string>();
-    for (const item of articles) {
-      if (!type || item.dataset.type === type) {
-        for (const t of (item.dataset.tags ?? '').split(' ').filter(Boolean)) availableTags.add(t);
-      }
-    }
-
-    let visibleTagChips = 0;
-    for (const chip of feed.querySelectorAll<HTMLAnchorElement>('[data-filter="tag"]')) {
-      const val = chip.dataset.value ?? '';
-      const allowed = availableTags.has(val) || val === tag;
-      const li = chip.closest('li');
-      if (li) li.hidden = !allowed;
-      if (allowed) visibleTagChips++;
-    }
-
-    const tagRow = feed.querySelector<HTMLElement>('[data-tag-row]');
-    if (tagRow) {
-      const showDefault = feed.dataset.showTopics === 'true';
-      tagRow.hidden = (!showDefault && !tag) || visibleTagChips === 0;
-    }
-
-    for (const chip of feed.querySelectorAll<HTMLAnchorElement>('[data-filter]')) {
+    for (const chip of feedEl.querySelectorAll<HTMLAnchorElement>('[data-filter]')) {
       const active = chip.dataset.filter === 'type' ? type : tag;
       const current = chip.dataset.value === active && (chip.dataset.value !== '' || !tag);
       if (current) chip.setAttribute('aria-current', 'true');
       else chip.removeAttribute('aria-current');
     }
 
-    const empty = feed.querySelector<HTMLElement>('.feed-empty');
+    const activeTagBtn = feedEl.querySelector<HTMLButtonElement>('[data-active-tag]');
+    const activeTagLabel = feedEl.querySelector<HTMLElement>('[data-active-tag-label]');
+    if (activeTagBtn && activeTagLabel) {
+      if (tag) {
+        const prefix = feedEl.dataset.topicPrefix ?? 'Topic';
+        const displayTag = tagLabels[tag] ?? tag;
+        const removePrefix = feedEl.dataset.removeTopicLabel ?? 'Remove topic filter';
+        activeTagLabel.textContent = `${prefix}: ${displayTag}`;
+        activeTagBtn.setAttribute('aria-label', `${removePrefix}: ${displayTag}`);
+        activeTagBtn.hidden = false;
+      } else {
+        activeTagBtn.hidden = true;
+      }
+    }
+
+    const empty = feedEl.querySelector<HTMLElement>('.feed-empty');
     if (empty) empty.hidden = visible > 0;
 
-    const clearBtn = feed.querySelector<HTMLButtonElement>('[data-clear-filters]');
-    if (clearBtn) clearBtn.hidden = !hasFilter;
+    const clearBtn = feedEl.querySelector<HTMLButtonElement>('[data-clear-filters]');
+    if (clearBtn) clearBtn.hidden = !(type || (tag && visible === 0));
 
-    const status = feed.querySelector<HTMLElement>('[data-feed-status]');
+    const status = feedEl.querySelector<HTMLElement>('[data-feed-status]');
     if (status) {
-      const one = feed.dataset.countOne ?? '1';
-      const many = (feed.dataset.countMany ?? '{n}').replace('{n}', String(visible));
+      const one = feedEl.dataset.countOne ?? '1';
+      const many = (feedEl.dataset.countMany ?? '{n}').replace('{n}', String(visible));
       status.textContent = visible === 1 ? one : many;
     }
 
@@ -209,7 +205,7 @@ const showTopicRowByDefault = posts.length >= 5;
     }
   }
 
-  document.querySelector('.feed .filters')?.addEventListener('click', (event) => {
+  feedEl?.addEventListener('click', (event) => {
     const chip = (event.target as Element).closest<HTMLAnchorElement>('[data-filter]');
     if (!chip) return;
     event.preventDefault();
@@ -225,7 +221,7 @@ const showTopicRowByDefault = posts.length >= 5;
       if (filter === 'type') {
         const currentTag = params.get('tag');
         if (currentTag) {
-          const matches = [...document.querySelectorAll<HTMLElement>('.feed .blog-list > article')].some(
+          const matches = [...feedEl.querySelectorAll<HTMLElement>('.blog-list > article')].some(
             (item) => item.dataset.type === value && (item.dataset.tags ?? '').split(' ').includes(currentTag),
           );
           if (!matches) params.delete('tag');
@@ -237,7 +233,15 @@ const showTopicRowByDefault = posts.length >= 5;
     apply();
   });
 
-  document.querySelector('[data-clear-filters]')?.addEventListener('click', () => {
+  feedEl?.querySelector('[data-active-tag]')?.addEventListener('click', () => {
+    const params = new URLSearchParams(location.search);
+    params.delete('tag');
+    const query = params.toString();
+    history.pushState(null, '', query ? `?${query}` : location.pathname);
+    apply();
+  });
+
+  feedEl?.querySelector('[data-clear-filters]')?.addEventListener('click', () => {
     history.pushState(null, '', location.pathname);
     apply();
   });

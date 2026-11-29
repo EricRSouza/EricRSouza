@@ -1,0 +1,45 @@
+---
+title: Como deixei um dashboard em Power BI até 31× mais rápido
+description: Alguns gráficos nem carregavam mais. A investigação de memória em DAX, por que uma melhoria de 50% não bastou e como Calculation Groups resolveram o gargalo.
+date: 2026-11-24
+type: project
+kicker: Power BI · Performance & DAX
+metric: 31×
+metricLabel: mais rápido no carregamento
+tags: [Power BI, DAX, Calculation Groups, Performance]
+featured: true
+cover: performance
+glance:
+  - [Contexto, Dashboard em Power BI com tabelas multi-métrica em produção]
+  - [Resultado, Até 31× mais rápido · visuais recuperados]
+  - [Foco técnico, Diagnóstico de memória · DAX · Calculation Groups]
+  - [Ferramentas, Power BI · DAX]
+---
+
+Eu estava avaliando alguns dashboards da plataforma quando esbarrei em um relatório que simplesmente não colaborava. Alguns gráficos nem terminavam de carregar. Os que conseguiam abrir demoravam tanto que, na prática, ninguém conseguia explorar os dados ali dentro.
+
+Antes de sair alterando medidas no chute, resolvi investigar direito o que estava travando tudo. Fiz uma bateria inicial de testes de performance tentando eliminar as suspeitas mais óbvias: podia ser alguma métrica com erro de cálculo, volume de dados alto demais ou algum visual mal configurado. Só que os testes apontaram para outro lugar. O problema era consumo de memória, e no Power BI isso quase sempre leva direto para as medidas DAX.
+
+## O que encontrei dentro do DAX
+
+Quando abri as medidas para olhar com calma, o cenário ficou bem claro. Havia muita redundância espalhada pelo relatório, com cálculos parecidos se repetindo em vários lugares, além de fórmulas que geram tabelas em memória durante a consulta, como `SUMMARIZECOLUMNS` e outras construções semelhantes.
+
+Em um gráfico simples, esse peso já incomoda. Mas o painel tinha tabelas calculando várias métricas ao mesmo tempo. Quando todas aquelas expressões rodavam juntas, o consumo de memória disparava até os visuais travarem ou desistirem de carregar.
+
+## Três caminhos na mesa
+
+Com o gargalo na mão, parei para estudar como atacar o problema. Cheguei a três caminhos possíveis.
+
+O mais direto era reescrever as medidas problemáticas para limpar redundâncias e aliviar o cálculo. Testei essa abordagem e ela já entregou um ganho real de cerca de 50% de performance. Só que não resolveu o relatório inteiro: as tabelas que juntavam muitas métricas continuavam sofrendo. Se eu parasse ali, o painel ficaria mais rápido nos gráficos leves, mas continuaria falhando justamente onde mais pesava.
+
+Na outra ponta, eu podia reescrever o modelo semântico inteiro. Em tese, seria a solução mais limpa, mas a conta não fechava. O custo de tempo e retrabalho seria alto demais para um ganho extra pequeno em cima do que já dava para extrair na camada de cálculo.
+
+Foi aí que fui para o terceiro caminho: introduzir **Calculation Groups**. Em vez de refazer o modelo do zero ou deixar dezenas de medidas pesadas competindo por memória nas mesmas tabelas, reorganizei a camada de cálculo para lidar melhor com esses grupos de métricas.
+
+## O resultado
+
+Depois da mudança, os gráficos que antes nem carregavam voltaram a abrir normalmente, e o dashboard ficou **até 31×** mais rápido.
+
+Para mim, a parte mais interessante desse caso nem foi o número final, mas o meio do caminho. Um ganho de 50% quase sempre parece bom o suficiente para fechar a tarefa e seguir em frente. Só que olhar para o sintoma que continuava quebrado — e resistir à tentação de reescrever o modelo inteiro quando uma mudança bem mais cirúrgica resolvia — foi o que realmente fez diferença.
+
+<Note>Nomes de clientes, esquemas internos e números absolutos da operação foram omitidos por confidencialidade.</Note>

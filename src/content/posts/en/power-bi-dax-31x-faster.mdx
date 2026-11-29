@@ -1,0 +1,45 @@
+---
+title: How I made a Power BI dashboard up to 31× faster
+description: Some charts wouldn’t load at all. How profiling DAX memory bottlenecks, refusing to stop at a 50% win, and using Calculation Groups fixed it.
+date: 2026-11-24
+type: project
+kicker: Power BI · Performance & DAX
+metric: 31×
+metricLabel: faster load time (peak)
+tags: [Power BI, DAX, Calculation Groups, Performance]
+featured: true
+cover: performance
+glance:
+  - [Context, Production Power BI dashboard with multi-metric tables]
+  - [Impact, Up to 31× faster · failing visuals restored]
+  - [Technical focus, Memory profiling · DAX · Calculation Groups]
+  - [Tools, Power BI · DAX]
+---
+
+I was reviewing a set of dashboards on the platform when I ran into one report that barely worked. Some charts never finished loading at all. The ones that did took so long that nobody could realistically use the page to explore anything.
+
+Instead of guessing at fixes, I started with a round of performance tests to rule out the usual suspects. It could have been a broken metric, raw data volume, or something off in the visuals themselves. The numbers pointed somewhere else: the report was running into memory limits, and in Power BI that almost always leads straight back to DAX measures.
+
+## What was hiding in the DAX
+
+Once I opened the measures, the pattern showed up fast. There was a lot of redundant logic spread across the report, along with formulas that build virtual tables in memory during query execution, like `SUMMARIZECOLUMNS` and similar table-generating expressions.
+
+On a simple chart, that overhead is already noticeable. On tables calculating many metrics at the same time, it piles up until memory spikes and visuals stall or refuse to render.
+
+## Three options on the table
+
+With the bottleneck clear, I looked at three ways to solve it.
+
+The simplest path was rewriting the heaviest measures to strip out redundancy. That alone brought roughly a 50% speedup. Good progress, except it didn’t actually fix the worst part of the dashboard: the multi-metric tables kept struggling. Stopping there would have made the easy visuals faster while leaving the real problem broken.
+
+At the other extreme, I could rebuild the entire semantic model from scratch. Clean in theory, but the tradeoff made no sense. It would have taken far more engineering time for very little extra gain beyond what a targeted change could deliver.
+
+That pushed me toward the third option: **Calculation Groups**. Rather than tearing down the whole model or letting dozens of heavy measures fight over memory inside the same tables, I restructured the calculation layer around Calculation Groups to handle those metric groups much more efficiently.
+
+## Where it landed
+
+Once that went live, the charts that used to fail started loading reliably, and dashboard speed improved by **up to 31×**.
+
+Looking back, the 31× number is great, but the decision in the middle mattered more. A 50% gain is usually enough to close a ticket and move on. Sticking with the tables that were still breaking, and resisting a full model rewrite when a smaller architectural lever could solve it, is what actually unlocked the result.
+
+<Note>Client names, internal schemas, and absolute operational figures are omitted for confidentiality.</Note>

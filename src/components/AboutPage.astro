@@ -18,8 +18,8 @@ const experience: { period: string; role: Text; org: string; summary: Text }[] =
     role: { en: 'Senior Analytics Engineer / BI Consultant — BEES', pt: 'Analista Sênior de BI & Analytics Engineering — BEES' },
     org: 'NTT DATA · Client: AB InBev (BEES)',
     summary: {
-      en: 'Structure marketing and finance data layers (orders, customer behavior, campaigns, recommendations) in Databricks and SQL, and build executive Power BI products. Redesigned a critical semantic model and DAX layer to cut dashboard response latency by 31×.',
-      pt: 'Estruturo camadas de dados de marketing e finanças (pedidos, comportamento de clientes, campanhas e recomendações) em Databricks e SQL, além de dashboards executivos em Power BI. Redesenhei um modelo semântico e medidas DAX críticos, deixando o painel 31× mais rápido.',
+      en: 'Structure marketing and finance data layers (orders, customer behavior, campaigns, recommendations) in Databricks and SQL, and build executive Power BI products. Fixed DAX memory bottlenecks with Calculation Groups, recovering broken visuals and speeding up a key dashboard by up to 31×.',
+      pt: 'Estruturo camadas de dados de marketing e finanças (pedidos, comportamento de clientes, campanhas e recomendações) em Databricks e SQL, além de dashboards executivos em Power BI. Resolvi gargalos de memória em DAX com Calculation Groups, recuperando gráficos que não carregavam e deixando o painel até 31× mais rápido.',
     },
   },
   {
@@ -74,15 +74,24 @@ const text = {
     title: 'About',
     roleBadge: 'Senior Analytics Engineer · Brazil',
     intro: [
-      'I’m Eric Ramos Souza. Since 2020 I’ve built dimensional data models, semantic layers, KPIs and investigative analyses across finance, cards, sales, marketing and customer behavior.',
-      'My work sits directly between data engineering and business decisions: mapping how a real operational process works, structuring bronze/silver/gold tables people can trust, tuning Power BI & DAX for speed, and automating repetitive workflows.',
+      'I’m Eric Ramos Souza. My path into data didn’t start in computer science — it started in civil engineering, exploring software like AutoCAD, Revit, TQS, MS Project, ClickUp, and Trello. Around 2012–2013 I ran into Excel, kept pulling at the thread, and discovered an entire field I didn’t know existed.',
+      'From there I went deeper layer by layer: BI and Power BI, SQL and database structure and performance, Python and pandas for automation, then Databricks, medallion architecture, PySpark, and a postgraduate specialization in Data Science & Big Data.',
+      'In parallel, I study business, project, and process management. Good data work starts with mapping how a process actually runs and knowing what the company needs to measure at each step to reach its goals.',
+    ],
+    storyLink: 'Read the full story on the blog',
+    storyHref: '/blog/from-civil-engineering-to-data/',
+    educationTitle: 'Education',
+    education: [
+      ['UFPR', 'Postgraduate Specialization in Data Science & Big Data'],
+      ['FGV', 'MBA in Business Management'],
+      ['PUCPR', 'B.Sc. in Civil Engineering'],
     ],
     stackTitle: 'Technical stack',
     stack: [
-      ['Semantic layer & BI', 'Power BI, DAX, DAX Studio, Tableau, Qlik'],
-      ['Data & Lakehouse', 'Databricks, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
-      ['Code & Automation', 'Python, REST APIs, R, VBA, Google Analytics / GTM'],
-      ['Core focus', 'Star schemas, medallion architecture, query performance, data reconciliation'],
+      ['Semantic layer & BI', 'Power BI, DAX, Calculation Groups, DAX Studio, Tableau, Qlik'],
+      ['Data & Lakehouse', 'Databricks, PySpark, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
+      ['Code & Automation', 'Python, pandas, REST APIs, R, VBA, Google Analytics / GTM'],
+      ['Management & Process', 'Business management, process mapping, Scrum, Kanban, MS Project, ClickUp'],
     ],
     expTitle: 'Experience',
     linkedin: 'Full history on LinkedIn',
@@ -91,15 +100,24 @@ const text = {
     title: 'Sobre',
     roleBadge: 'Senior Analytics Engineer · Brasil',
     intro: [
-      'Sou Eric Ramos Souza. Desde 2020 construo modelos dimensionais, camadas semânticas, KPIs e análises investigativas em finanças, meios de pagamento, comercial, marketing e comportamento de clientes.',
-      'Meu trabalho fica exatamente entre a engenharia de dados e a decisão de negócio: mapear como um processo operacional funciona de verdade, estruturar tabelas bronze/silver/gold confiáveis, otimizar Power BI e DAX para alta performance e automatizar rotinas repetitivas.',
+      'Sou Eric Ramos Souza. Não cheguei na área de dados pela computação — vim da engenharia civil, sempre curioso por softwares como AutoCAD, Revit, TQS, MS Project, ClickUp e Trello. Lá por 2012–2013 esbarrei no Excel, fui puxando o fio e descobri uma área inteira que eu nem sabia que existia.',
+      'Dali em diante fui me aprofundando em camadas: BI e Power BI, bancos de dados, SQL, modelagem semântica e performance, Python com pandas para automação e tratamento de dados, até chegar em Databricks, arquitetura medalhão, PySpark e pós-graduação em Data Science e Big Data.',
+      'Em paralelo, estudo gestão empresarial, gestão de projetos e gestão de processos. Trabalhar bem com dados começa antes da query: é entender o processo de ponta a ponta, mapear cada etapa e enxergar o que a empresa precisa acompanhar para atingir seus objetivos.',
     ],
-    stackTitle: 'Stack técnica',
+    storyLink: 'Ler a história completa no blog',
+    storyHref: '/blog/from-civil-engineering-to-data/',
+    educationTitle: 'Formação',
+    education: [
+      ['UFPR', 'Especialização em Data Science e Big Data'],
+      ['FGV', 'MBA em Gestão Empresarial'],
+      ['PUCPR', 'Graduação em Engenharia Civil'],
+    ],
+    stackTitle: 'Stack e áreas de estudo',
     stack: [
-      ['Camada semântica & BI', 'Power BI, DAX, DAX Studio, Tableau, Qlik'],
-      ['Dados & Lakehouse', 'Databricks, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
-      ['Código & Automação', 'Python, APIs REST, R, VBA, Google Analytics / GTM'],
-      ['Especialidade', 'Star schema, arquitetura medalhão, tuning de performance e conciliação de dados'],
+      ['Camada semântica & BI', 'Power BI, DAX, Calculation Groups, DAX Studio, Tableau, Qlik'],
+      ['Dados & Lakehouse', 'Databricks, PySpark, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
+      ['Código & Automação', 'Python, pandas, APIs REST, R, VBA, Google Analytics / GTM'],
+      ['Gestão & Processos', 'Gestão empresarial, mapeamento de processos, Scrum, Kanban, MS Project, ClickUp'],
     ],
     expTitle: 'Experiência',
     linkedin: 'Histórico completo no LinkedIn',
@@ -113,6 +131,10 @@ const text = {
       <div class="page-intro">
         <h1>{text.title}</h1>
         {text.intro.map((p) => <p class="page-description">{p}</p>)}
+        <a class="text-link about-story-link" href={path(lang, text.storyHref)}>
+          {text.storyLink}
+          <Arrow />
+        </a>
       </div>
       <div class="author-badge">
         <span class="author-monogram" aria-hidden="true">ER</span>
@@ -125,17 +147,31 @@ const text = {
 
     <div class="case-grid">
       <aside>
-        <h2 class="aside-heading">{text.stackTitle}</h2>
+        <h2 class="aside-heading">{text.educationTitle}</h2>
         <dl>
           {
-            text.stack.map(([term, desc]) => (
+            text.education.map(([institution, degree]) => (
               <>
-                <dt>{term}</dt>
-                <dd>{desc}</dd>
+                <dt>{institution}</dt>
+                <dd>{degree}</dd>
               </>
             ))
           }
         </dl>
+
+        <div class="aside-group">
+          <h2 class="aside-heading">{text.stackTitle}</h2>
+          <dl>
+            {
+              text.stack.map(([term, desc]) => (
+                <>
+                  <dt>{term}</dt>
+                  <dd>{desc}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </div>
       </aside>
       <div>
         <h2 class="timeline-heading">{text.expTitle}</h2>
