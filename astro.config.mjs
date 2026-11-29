@@ -7,11 +7,13 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://ericramos.com.br',
   trailingSlash: 'ignore',
-  // Addresses from the old Google Sites version of ericramos.com.br.
+  // Preserve legacy Google Sites URLs and consolidated content paths.
   redirects: {
     '/home': '/pt/',
-    '/projetos': '/pt/blog/?type=project',
+    '/projetos': '/pt/projects/',
     '/experiencia-profissional': '/pt/about/',
+    '/blog/revenue-and-margin-explorer': '/blog/revenue-grew/',
+    '/pt/blog/revenue-and-margin-explorer': '/pt/blog/revenue-grew/',
   },
   integrations: [
     mdx(),

@@ -1,13 +1,14 @@
 ---
 /**
- * Page for one post, in either language. Projects use the case-study layout (media, "at a glance", body);
- * articles and notes use the long-form reading layout.
+ * Page for one post, in either language. Projects use the case-study layout (visual/embed, "At a glance", body);
+ * articles and notes use the long-form editorial reading layout.
  */
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PowerBIEmbed from './mdx/PowerBIEmbed.astro';
 import Note from './mdx/Note.astro';
 import { Arrow } from '../react/Icons';
+import { ProjectVisual } from '../react/ProjectVisual';
 import { RevenueChart } from '../react/RevenueChart';
 import { formatDate, path, ui } from '../i18n';
 import { postUrl, type Post } from '../posts';
@@ -21,30 +22,52 @@ const { post, translation } = Astro.props;
 const { lang } = post;
 const t = ui[lang];
 const { Content } = await render(post);
-const { title, description, date, kicker, media, glance, type } = post.data;
+const { title, description, date, kicker, metric, metricLabel, cover, media, glance, type } = post.data;
 const project = type === 'project';
 const back = project
-  ? { href: `${path(lang, '/blog/')}?type=project`, label: t.typesPlural.project }
+  ? { href: path(lang, '/projects/'), label: t.nav.projects }
   : { href: path(lang, '/blog/'), label: t.nav.blog };
 const missingTranslation = ui[lang === 'en' ? 'pt' : 'en'].noTranslation;
 ---
 
-<Base lang={lang} title={title} description={description} alternate={translation && postUrl(translation)} current={project ? 'projects' : 'blog'} ogType="article">
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  alternate={translation && postUrl(translation)}
+  current={project ? 'projects' : 'blog'}
+  ogType="article"
+>
   {
     project ? (
       <article class="project-page container">
         <header class="project-header">
           <a class="back-link" href={back.href}>← {t.back} / {back.label}</a>
-          <p class="eyebrow">{kicker}</p>
           <h1>{title}</h1>
           <p class="page-description">{description}</p>
+          <div class="post-meta-strip">
+            <span>{kicker}</span>
+            {metric && (
+              <span class="case-metric-badge">
+                {metric}
+                {metricLabel ? ` · ${metricLabel}` : ''}
+              </span>
+            )}
+          </div>
           {!translation && <p class="translation-note">{missingTranslation}</p>}
         </header>
+
         {media?.kind === 'revenue-explorer' && <RevenueChart client:visible locale={lang} />}
         {media?.kind === 'powerbi' && <PowerBIEmbed src={media.src} title={title} lang={lang} />}
+        {!media && cover && (
+          <div class="project-visual-hero">
+            <ProjectVisual kind={cover} locale={lang} />
+          </div>
+        )}
+
         <div class="case-grid">
           <aside>
-            <p class="tiny-label">{t.glance}</p>
+            <h2 class="aside-heading">{t.glance}</h2>
             <dl>
               {glance.map(([term, value]) => (
                 <>
@@ -52,8 +75,10 @@ const missingTranslation = ui[lang === 'en' ? 'pt' : 'en'].noTranslation;
                   <dd>{value}</dd>
                 </>
               ))}
-              <dt>{lang === 'pt' ? 'Publicado' : 'Published'}</dt>
-              <dd><time datetime={date.toISOString()}>{formatDate(date, lang)}</time></dd>
+              <dt>{t.published}</dt>
+              <dd>
+                <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+              </dd>
             </dl>
           </aside>
           <div class="case-body">
@@ -65,14 +90,15 @@ const missingTranslation = ui[lang === 'en' ? 'pt' : 'en'].noTranslation;
       <article class="article-page">
         <header class="container article-header">
           <a class="back-link" href={back.href}>← {t.back} / {back.label}</a>
-          <p class="eyebrow">{kicker}</p>
           <h1>{title}</h1>
           <p class="page-description">{description}</p>
           <div class="author-line">
-            <span class="author-avatar">ER</span>
+            <span class="author-avatar" aria-hidden="true">ER</span>
             <span>Eric Ramos Souza</span>
-            <span>·</span>
-            <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+            <span aria-hidden="true">·</span>
+            <time class="mono" datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{kicker}</span>
           </div>
           {!translation && <p class="translation-note">{missingTranslation}</p>}
         </header>

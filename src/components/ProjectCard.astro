@@ -1,5 +1,5 @@
 ---
-/** Card for a project post, with its illustration; used on the home page. */
+/** Case study card with exact-geometry visual diagram, impact metric, and single stretched link. */
 import { Arrow } from '../react/Icons';
 import { ProjectVisual } from '../react/ProjectVisual';
 import { ui } from '../i18n';
@@ -7,24 +7,43 @@ import { postUrl, type Post } from '../posts';
 
 interface Props {
   post: Post;
+  lead?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, lead = false } = Astro.props;
 const href = postUrl(post);
+const t = ui[post.lang];
 ---
 
-<article class="project-card">
+<article class:list={['case-card', { 'is-lead': lead }]}>
   {
     post.data.cover && (
-      <div class="project-image-link">
+      <div class="case-card-visual">
         <ProjectVisual kind={post.data.cover} locale={post.lang} />
       </div>
     )
   }
-  <div class="project-card-body">
-    <p class="tiny-label">{post.data.kicker}</p>
-    <h3><a href={href} class="project-card-link">{post.data.title}</a></h3>
+  <div class="case-card-body">
+    <div class="case-meta-line">
+      <span>{post.data.kicker}</span>
+      {post.data.metric && <span class="case-metric-badge">{post.data.metric}</span>}
+    </div>
+    <h3>
+      <a href={href} class="case-card-link">
+        {post.data.title}
+      </a>
+    </h3>
     <p>{post.data.description}</p>
-    <span class="text-link" aria-hidden="true">{ui[post.lang].viewProject}<Arrow /></span>
+    {
+      post.data.tags.length > 0 && (
+        <div class="case-tags">
+          {post.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}
+        </div>
+      )
+    }
+    <span class="case-card-cta" aria-hidden="true">
+      {t.viewProject}
+      <Arrow />
+    </span>
   </div>
 </article>

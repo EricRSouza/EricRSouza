@@ -5,6 +5,7 @@ date: 2024-08-05
 type: note
 kicker: WEB ANALYTICS
 tags: [Web analytics]
+draft: true
 ---
 
 ## Começando com Web Analytics

@@ -1,10 +1,9 @@
 ---
 /**
- * Consent banner plus the script that loads Google Tag Manager. Rendered by Base on every page when `gtmId` is set.
- * Any footer button with `data-consent-open` reopens the banner.
+ * Slim consent bar plus the script that loads Google Tag Manager. Rendered by Base on every page when `gtmId` is set.
+ * Any footer button with `data-consent-open` reopens the bar.
  * Clicks on elements with `data-track="<event>"` push that event to the dataLayer, with each
- * `data-track-<param>` attribute as a snake_case parameter (`data-track-filter-type="tag"` → `filter_type: 'tag'`).
- * GTM forwards these events to GA4 (see `gtm/README.md`).
+ * `data-track-<param>` attribute as a snake_case parameter.
  */
 import { path, ui, type Lang } from '../i18n';
 
@@ -16,16 +15,26 @@ const { lang } = Astro.props;
 const t = ui[lang].consent;
 ---
 
-<section class="consent" id="consent" role="dialog" aria-labelledby="consent-title" tabindex="-1" hidden>
-  <div class="consent-header">
-    <h2 id="consent-title">{t.title}</h2>
-    <button type="button" class="consent-close" data-consent="close" aria-label={t.close}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-    </button>
+<section class="consent" id="consent" role="dialog" aria-label={t.title} tabindex="-1" hidden>
+  <div class="consent-bar">
+    <div class="consent-copy">
+      <p>
+        {t.text}{' '}
+        <a href={path(lang, '/privacy/')}>{t.more}</a>
+      </p>
+    </div>
+    <div class="consent-actions">
+      <!-- Decline and Accept share equal visual weight on purpose: refusing must be as easy as accepting. -->
+      <button type="button" class="button small" data-consent="reject">{t.reject}</button>
+      <button type="button" class="button small" data-consent="accept">{t.accept}</button>
+      <button type="button" class="consent-close" data-consent="close" aria-label={t.close}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
   </div>
-  <p>{t.text} <a href={path(lang, '/privacy/')}>{t.more}</a></p>
+
   <details>
     <summary>{t.choose}</summary>
     <label>
@@ -38,11 +47,6 @@ const t = ui[lang].consent;
     </label>
     <button type="button" class="button small ghost" data-consent="save">{t.save}</button>
   </details>
-  <div class="consent-actions">
-    <!-- Reject and accept look the same on purpose: refusing must be as easy as accepting. -->
-    <button type="button" class="button small" data-consent="reject">{t.reject}</button>
-    <button type="button" class="button small" data-consent="accept">{t.accept}</button>
-  </div>
 </section>
 
 <script>

@@ -1,8 +1,9 @@
 ---
 /**
- * A Power BI "Publish to web" report. The iframe loads only after the reader clicks, so the page stays fast.
- * Set as a post's `media` (`kind: powerbi`) or used directly in MDX.
+ * Click-to-load Power BI "Publish to web" report facade with 15s timeout fallback recovery.
+ * The iframe loads only after the reader clicks, keeping initial page load fast and clean.
  */
+import { Arrow } from '../../react/Icons';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -15,15 +16,17 @@ const { src, title, lang } = Astro.props;
 const text = {
   en: {
     load: 'Load interactive report',
-    fullscreen: 'Open full screen',
+    fullscreen: 'Open in Power BI',
     loading: 'Loading Power BI report from Microsoft…',
+    timeout: 'The embedded report took too long to respond (a tracker blocker may be blocking Microsoft frames).',
     note: 'Power BI report · synthetic data · loads from Microsoft',
     views: ['Financial analysis', 'Sales teams', 'What-if simulation', 'Cross-sell'],
   },
   pt: {
     load: 'Carregar relatório interativo',
-    fullscreen: 'Abrir em tela cheia',
+    fullscreen: 'Abrir no Power BI',
     loading: 'Carregando relatório do Power BI…',
+    timeout: 'O relatório demorou para responder (um bloqueador pode estar impedindo iframes da Microsoft).',
     note: 'Relatório Power BI · dados sintéticos · carregado da Microsoft',
     views: ['Análise financeira', 'Vendedores', 'Simulação', 'Cross-sell'],
   },
@@ -31,7 +34,14 @@ const text = {
 ---
 
 <figure class="pbi-embed">
-  <div class="pbi-frame" data-src={src} data-title={title} data-loading={text.loading}>
+  <div
+    class="pbi-frame"
+    data-src={src}
+    data-title={title}
+    data-loading={text.loading}
+    data-timeout={text.timeout}
+    data-fullscreen-label={text.fullscreen}
+  >
     <div class="pbi-preview" aria-hidden="true">
       <div class="pbi-preview-tabs">
         {text.views.map((view, idx) => <span class={idx === 0 ? 'is-active' : undefined}>{view}</span>)}
@@ -43,13 +53,13 @@ const text = {
       </div>
       <div class="pbi-preview-charts">
         <svg viewBox="0 0 260 88" fill="none">
-          <rect x="8" y="48" width="22" height="32" rx="2" fill="#9fb9cb" />
-          <rect x="42" y="34" width="22" height="46" rx="2" fill="#9fb9cb" />
-          <rect x="76" y="42" width="22" height="38" rx="2" fill="#9fb9cb" />
-          <rect x="110" y="24" width="22" height="56" rx="2" fill="#1f6a8d" />
-          <rect x="144" y="30" width="22" height="50" rx="2" fill="#9fb9cb" />
-          <rect x="178" y="14" width="22" height="66" rx="2" fill="#0b1f3b" />
-          <rect x="212" y="20" width="22" height="60" rx="2" fill="#1f6a8d" />
+          <rect x="8" y="48" width="22" height="32" rx="2" fill="#9fb0a5" />
+          <rect x="42" y="34" width="22" height="46" rx="2" fill="#9fb0a5" />
+          <rect x="76" y="42" width="22" height="38" rx="2" fill="#9fb0a5" />
+          <rect x="110" y="24" width="22" height="56" rx="2" fill="#2d6a4f" />
+          <rect x="144" y="30" width="22" height="50" rx="2" fill="#9fb0a5" />
+          <rect x="178" y="14" width="22" height="66" rx="2" fill="#1a211d" />
+          <rect x="212" y="20" width="22" height="60" rx="2" fill="#2d6a4f" />
         </svg>
         <div class="pbi-preview-rows">
           <span style="width:88%"></span>
@@ -59,41 +69,74 @@ const text = {
         </div>
       </div>
     </div>
+
     <div class="pbi-overlay">
       <button type="button" class="button" data-pbi-load>{text.load}</button>
-      <a class="button small ghost" href={src} target="_blank" rel="noopener noreferrer">{text.fullscreen}</a>
+      <a class="button small ghost" href={src} target="_blank" rel="noopener noreferrer">
+        {text.fullscreen}
+        <Arrow diagonal />
+      </a>
     </div>
-    <p class="pbi-status" role="status" aria-live="polite" hidden></p>
+
+    <div class="pbi-status" data-pbi-status hidden>
+      <span data-pbi-status-text></span>
+      <a class="text-link" href={src} target="_blank" rel="noopener noreferrer" data-pbi-fallback hidden>
+        {text.fullscreen}
+        <Arrow diagonal />
+      </a>
+    </div>
   </div>
-  <figcaption>{text.note} · <a href={src} target="_blank" rel="noopener noreferrer">{text.fullscreen}</a></figcaption>
+  <figcaption>
+    <span>{text.note}</span>
+    <span aria-hidden="true">·</span>
+    <a href={src} target="_blank" rel="noopener noreferrer">
+      {text.fullscreen}
+      <Arrow diagonal />
+    </a>
+  </figcaption>
 </figure>
 
 <script>
   for (const frame of document.querySelectorAll<HTMLElement>('.pbi-frame')) {
     const button = frame.querySelector<HTMLButtonElement>('[data-pbi-load]');
     const overlay = frame.querySelector<HTMLElement>('.pbi-overlay');
-    const status = frame.querySelector<HTMLElement>('.pbi-status');
+    const status = frame.querySelector<HTMLElement>('[data-pbi-status]');
+    const statusText = frame.querySelector<HTMLElement>('[data-pbi-status-text]');
+    const fallbackLink = frame.querySelector<HTMLAnchorElement>('[data-pbi-fallback]');
+
     button?.addEventListener('click', () => {
       if (overlay) overlay.hidden = true;
-      if (status) {
-        status.textContent = frame.dataset.loading ?? 'Loading…';
+      if (status && statusText) {
+        statusText.textContent = frame.dataset.loading ?? 'Loading…';
         status.hidden = false;
       }
+
       const iframe = document.createElement('iframe');
       iframe.src = frame.dataset.src ?? '';
       iframe.title = frame.dataset.title ?? 'Power BI report';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.tabIndex = -1;
+
+      const timer = window.setTimeout(() => {
+        if (status && statusText && !status.hidden) {
+          status.setAttribute('role', 'alert');
+          statusText.textContent = frame.dataset.timeout ?? 'Could not load the embedded report.';
+          if (fallbackLink) fallbackLink.hidden = false;
+        }
+      }, 15000);
+
       iframe.addEventListener(
         'load',
         () => {
+          window.clearTimeout(timer);
           if (status) status.hidden = true;
           frame.querySelector('.pbi-preview')?.remove();
           iframe.focus();
         },
         { once: true },
       );
+
       frame.append(iframe);
     });
   }
