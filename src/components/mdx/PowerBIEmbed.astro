@@ -16,6 +16,19 @@ interface Props {
 }
 
 const { src, title, lang } = Astro.props;
+
+// The report itself is English-only, so the preview's fake page nav mirrors its real page names in both languages.
+const views = [
+  'Overview',
+  'Continental',
+  'Sales Reps',
+  'Comparison',
+  'Time Series',
+  'Simulator',
+  'Cross-Sell',
+  'Annual Cross-Sell',
+];
+
 const text = {
   en: {
     load: 'Load interactive report',
@@ -25,16 +38,7 @@ const text = {
     loading: 'Loading interactive Power BI report…',
     timeout: 'The embedded report took too long to respond (a tracker blocker may be blocking Microsoft frames).',
     note: 'Power BI report · 8 views · synthetic data',
-    views: [
-      'Overview',
-      'Continental',
-      'Sales Reps',
-      'Comparison',
-      'Time Series',
-      'Simulator',
-      'Cross-Sell',
-      'Annual Cross-Sell',
-    ],
+    views,
   },
   pt: {
     load: 'Carregar relatório interativo',
@@ -43,17 +47,8 @@ const text = {
     openExternal: 'Abrir no Power BI',
     loading: 'Carregando relatório interativo do Power BI…',
     timeout: 'O relatório demorou para responder (um bloqueador pode estar impedindo iframes da Microsoft).',
-    note: 'Relatório Power BI · 8 visões · dados sintéticos',
-    views: [
-      'Análise Geral',
-      'Análise Continental',
-      'Vendedores',
-      'Comparativa',
-      'Temporal',
-      'Simulador',
-      'Cross Sell',
-      'Cross Sell Anual',
-    ],
+    note: 'Relatório Power BI em inglês · 8 visões · dados sintéticos',
+    views,
   },
 }[lang];
 ---
