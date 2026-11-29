@@ -131,7 +131,7 @@ export function ProjectVisual({ kind, locale }: { kind: VisualKind; locale: Loca
         <div className="schema-fact">
           <strong>{pt ? 'FatoComercial' : 'FactSales'}</strong>
           <span>{pt ? 'Finanças · Cross-sell' : 'Finance · Cross-sell'}</span>
-          <span>{pt ? '4 visões sincronizadas' : '4 synced views'}</span>
+          <span>{pt ? '8 visões sincronizadas' : '8 synced views'}</span>
         </div>
       </div>
       <span className="visual-caption">
