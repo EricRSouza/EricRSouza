@@ -23,13 +23,17 @@ const posts = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     type: z.enum(postTypes),
-    /** Short topic line above the title, e.g. "Power BI · Case study". */
+    /** Short topic tag shown in metadata lines, e.g. "BEES · Power BI & DAX". */
     kicker: z.string(),
+    /** Optional headline impact figure shown on case cards and dossiers (e.g. "31×", "R$ 400k+"). */
+    metric: z.string().optional(),
+    /** Context line paired with `metric` (e.g. "mais rápido" / "em 3 meses"). */
+    metricLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    /** Shown in "Selected work" (projects) or "Articles" (articles) on the home page. */
+    /** Shown in "Selected cases" (projects) or "From the Lab" (articles) on the home page. */
     featured: z.boolean().default(false),
-    /** Illustration used on project cards. */
-    cover: z.enum(['finance', 'explorer']).optional(),
+    /** Editorial/architectural diagram used on case cards and case pages. */
+    cover: z.enum(['performance', 'cashback', 'finance', 'explorer']).optional(),
     media: media.optional(),
     /** "At a glance" facts shown beside a project's body. */
     glance: z.array(z.tuple([z.string(), z.string()])).default([]),

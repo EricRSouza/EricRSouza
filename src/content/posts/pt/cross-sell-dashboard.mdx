@@ -1,34 +1,34 @@
 ---
-title: Uma visão integrada do negócio.
-description: Desempenho financeiro, produtos, equipes de vendas e oportunidades de cross-sell em um relatório Power BI.
-date: 2026-11-20
+title: Relatório comercial e financeiro interativo em Power BI
+description: Modelagem star schema, lógica de cross-sell, simulação de cenários e desempenho por equipe em um relatório Power BI público e navegável.
+date: 2026-10-15
 type: project
-kicker: POWER BI · CASE
-tags: [Power BI, Cross-sell, Análise financeira]
+kicker: Power BI · Demo Interativa
+metric: 4 visões
+metricLabel: contexto unificado de filtros
+tags: [Power BI, DAX, Cross-sell, Modelagem semântica]
 featured: true
 cover: finance
 media:
   kind: powerbi
   src: https://app.powerbi.com/view?r=eyJrIjoiMjlmNWNiZmYtYTJkYS00YWU1LTgyMGUtMmQxOTYwODg3NWU1IiwidCI6IjIwNDkwMDFhLTIyMGMtNDQ3ZC1iZmMyLTBiZjU4MTIwZTIyZSJ9
 glance:
-  - [Área, Business Intelligence]
-  - [Ferramentas, Power BI]
-  - [Material, Relatório público com dados sintéticos]
+  - [Tipo, Relatório público clicável]
+  - [Arquitetura, Star schema · Parâmetros What-If · DAX]
+  - [Escopo, Finanças · Equipes · Simulação · Cross-sell]
+  - [Base, Dados sintéticos (demo aberta)]
 ---
 
-## Conectar a visão financeira à comercial.
+## Arquitetura por trás do painel
 
-Este relatório reúne num só lugar como produtos e equipes de vendas estão performando, onde os clientes poderiam comprar mais e o que acontece com os números em diferentes cenários. Ele usa dados sintéticos, então fique à vontade para explorar.
+Como projetos corporativos reais não podem ser incorporados publicamente por confidencialidade, este relatório serve como demonstração clicável de como estruturo um produto de BI ponta a ponta — da modelagem semântica à navegação entre visões executivas e operacionais.
 
-## Dar contexto às perguntas.
+## Decisões de modelagem e DAX
 
-O escopo parte de quatro perguntas, uma por área do relatório:
+- **Esquema estrela com contexto sincronizado.** Dimensões conformadas (Calendário, Produtos, Clientes e Equipes) filtram as tabelas fato em direção única, garantindo que o mesmo recorte de período, linha de produto ou vendedor produza números consistentes nas quatro páginas.
+- **Análise financeira e de margem.** Comparação de faturamento, custo e rentabilidade por linha de produto e área para localizar onde há volume sem retorno.
+- **Desempenho por vendedor e equipe.** Ranking e distribuição de metas preservando contexto de carteira para diferenciar performance individual de mix de produtos.
+- **Simulação "e se" (What-If).** Parâmetros dinâmicos em DAX para testar variações de preço, volume e custo antes de tomar uma decisão comercial.
+- **Matriz de cross-sell.** Identificação de produtos comprados em conjunto e clientes ativos sem penetração em linhas complementares.
 
-- **Análise financeira.** Desempenho por produto, área e período, para achar as linhas mais rentáveis e os custos que valem revisão.
-- **Análise por vendedor.** Compara vendedores e equipes, deixando claro quem está puxando os resultados e quem precisa de apoio.
-- **Simulação financeira.** Cenários "e se" para testar uma decisão contra os números antes de tomá-la.
-- **Cross-sell.** Quais produtos são comprados juntos e quais clientes são bons candidatos a um produto complementar.
-
-Todas as páginas compartilham os mesmos filtros, então dá para ir da empresa inteira até um único produto ou vendedor sem perder o contexto.
-
-<Note>Os dados são sintéticos e não representam resultados de nenhuma empresa real. Todas as quatro visões compartilham o mesmo contexto de filtros entre páginas (período, linha de produto, equipe e cliente) para manter a leitura consistente do executivo ao operacional.</Note>
+<Note>Este relatório utiliza dados sintéticos para permitir navegação livre em ambiente público. Ele demonstra estrutura de modelo, medidas DAX e design de interação sem expor informações de clientes reais.</Note>

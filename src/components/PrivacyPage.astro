@@ -11,12 +11,11 @@ const { lang } = Astro.props;
 
 const text = {
   en: {
-    label: 'PRIVACY',
     title: 'What this site collects, and why.',
     sections: [
       [
         'Your choice comes first',
-        'Analytics and marketing cookies stay off until you accept them in the banner. You can change your mind at any time with “Cookie settings” at the bottom of every page.',
+        'Analytics and marketing cookies stay off until you accept them in the bar. You can change your mind at any time with “Cookie settings” at the bottom of every page.',
       ],
       [
         'Analytics',
@@ -24,7 +23,7 @@ const text = {
       ],
       [
         'Marketing',
-        'If I run ads (Google Ads, Meta, LinkedIn), their tags only use cookies after you accept marketing, to measure whether a campaign brought visits or contacts.',
+        'External campaign tags only use cookies if you explicitly accept marketing.',
       ],
       [
         'What I do not do',
@@ -34,12 +33,11 @@ const text = {
     ],
   },
   pt: {
-    label: 'PRIVACIDADE',
     title: 'O que este site coleta, e por quê.',
     sections: [
       [
         'Sua escolha vem primeiro',
-        'Cookies de análise e de marketing ficam desligados até você aceitá-los no banner. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”, no rodapé de todas as páginas.',
+        'Cookies de análise e de marketing ficam desligados até você aceitá-los na barra de preferências. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”, no rodapé de todas as páginas.',
       ],
       [
         'Análise',
@@ -47,7 +45,7 @@ const text = {
       ],
       [
         'Marketing',
-        'Se eu fizer anúncios (Google Ads, Meta, LinkedIn), as tags dessas plataformas só usam cookies depois que você aceita marketing, para medir se uma campanha trouxe visitas ou contatos.',
+        'Tags de medição de campanhas externas só utilizam cookies se você aceitar explicitamente essa opção.',
       ],
       [
         'O que eu não faço',
@@ -60,9 +58,10 @@ const text = {
 ---
 
 <Base lang={lang} title={ui[lang].privacy} alternate={path(lang === 'en' ? 'pt' : 'en', '/privacy/')}>
-  <section class="section listing-page container privacy-page">
-    <p class="eyebrow">{text.label}</p>
-    <h1>{text.title}</h1>
+  <section class="page-shell container privacy-page">
+    <div class="page-intro">
+      <h1>{text.title}</h1>
+    </div>
     {
       text.sections.map(([heading, body]) => (
         <>

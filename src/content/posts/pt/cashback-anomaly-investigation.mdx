@@ -1,0 +1,61 @@
+---
+title: R$ 400 mil+ recuperados em 3 meses com investigação de erro em cashback
+description: Como uma análise investigativa sobre regras e estados de transação revelou uma falha silenciosa no processo de cashback — com projeção de mais de R$ 2 milhões no ano.
+date: 2026-11-18
+type: project
+kicker: Investigação de Dados · Meios de Pagamento
+metric: R$ 400k+
+metricLabel: em 3 meses · proj. R$ 2M+/ano
+tags: [Análise investigativa, SQL, Qualidade de dados, Finanças]
+featured: true
+cover: cashback
+glance:
+  - [Contexto, Operação de benefícios e cashback (anonimizado)]
+  - [Impacto observado, R$ 400 mil+ recuperados em 3 meses]
+  - [Projeção anual, R$ 2 milhões+ / ano]
+  - [Foco técnico, Conciliação · Regras de negócio · SQL]
+---
+
+## O problema que nenhum gráfico agregado mostrava
+
+Programas de cashback operam com alto volume de transações e múltiplas etapas de validação: elegibilidade da compra, janela de liquidação, estornos, cancelamentos e crédito final ao cliente. Quando algo falha apenas em um subconjunto específico de casos, os indicadores macro continuam parecendo "normais" — mas o vazamento financeiro se acumula todos os dias.
+
+Durante uma análise investigativa sobre o fluxo de benefícios, comecei a cruzar os eventos operacionais ponta a ponta em vez de confiar apenas na visão consolidada de fechamento.
+
+## Como a anomalia foi encontrada
+
+O diagnóstico seguiu uma lógica de conciliação entre **o que a regra do benefício definia** e **o que estava efetivamente sendo creditado** em cada estado do ciclo de vida da transação:
+
+1. **Reconstrução do funil real do evento.** Mapeamento dos estados entre compra, processamento, elegibilidade e liberação do cashback para garantir que cada transação tivesse uma trajetória auditável.
+2. **Isolamento de divergências por regra e segmento.** Cruzamento em SQL comparando o valor esperado pela regra de negócio contra o valor creditado — separando exceções legítimas de desvios sistemáticos.
+3. **Validação com produto e operação.** Antes de apontar erro, cada caso da amostra foi rastreado com os responsáveis pelo fluxo para confirmar a causa raiz e descartar falsos positivos de calendário ou corte contábil.
+
+```sql
+-- Padrão ilustrativo (anonimizado) da checagem de conciliação:
+with esperado_vs_creditado as (
+  select
+    tx.transaction_id,
+    tx.settlement_status,
+    rules.expected_cashback_amount,
+    coalesce(payout.credited_amount, 0) as credited_amount,
+    coalesce(payout.credited_amount, 0) - rules.expected_cashback_amount as diff_amount
+  from fact_transactions tx
+  join dim_benefit_rules rules on rules.rule_id = tx.rule_id
+  left join fact_cashback_payouts payout on payout.transaction_id = tx.transaction_id
+)
+select
+  settlement_status,
+  count(*) as affected_tx,
+  sum(diff_amount) as total_leakage
+from esperado_vs_creditado
+where diff_amount <> 0
+group by settlement_status;
+```
+
+## Impacto financeiro e prevenção
+
+Corrigir a falha encontrada gerou um **retorno superior a R$ 400 mil nos primeiros 3 meses**, com **projeção anual acima de R$ 2 milhões** na operação.
+
+Mais importante do que o ajuste pontual foi transformar a investigação em controle recorrente: métricas de conciliação e alertas de divergência passaram a monitorar o fluxo continuamente para que desvios de regra apareçam em dias — e não meses depois.
+
+<Note>Cliente, regras proprietárias e detalhes internos do motor de benefícios foram mantidos anonimizados por confidencialidade. Os valores refletem o impacto verificado da correção do processo; a query SQL acima ilustra o padrão de conciliação utilizado.</Note>

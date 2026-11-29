@@ -6,25 +6,45 @@ import { ui } from '../i18n';
 
 <Base lang="en" title="404">
   <section
-    class="container section listing-page not-found"
+    class="container page-shell not-found"
     data-pt-title={ui.pt.notFoundTitle}
     data-pt-text={ui.pt.notFoundText}
     data-pt-home="Voltar ao início"
-    data-pt-lab="Explorar o lab"
+    data-pt-cases="Ver estudos de caso"
+    data-pt-nav-projects={ui.pt.nav.projects}
+    data-pt-nav-blog={ui.pt.nav.blog}
+    data-pt-nav-about={ui.pt.nav.about}
+    data-pt-contact={ui.pt.contact}
+    data-pt-contact-title={ui.pt.contactTitle}
+    data-pt-contact-text={ui.pt.contactText}
   >
-    <p class="eyebrow">404</p>
-    <h1 data-nf-title>{ui.en.notFoundTitle}</h1>
-    <p class="page-description" data-nf-text>{ui.en.notFoundText}</p>
-    <p class="page-description" lang="pt-BR" data-nf-alt>{ui.pt.notFoundTitle} {ui.pt.notFoundText}</p>
-    <div class="hero-actions">
-      <a class="button" href="/" data-nf-primary>Home<Arrow /></a>
-      <a class="text-link" href="/pt/" data-nf-secondary>Início em português<Arrow /></a>
+    <div class="page-intro">
+      <p class="mono" style="color: var(--accent); margin-block-end: 12px;">404</p>
+      <h1 data-nf-title>{ui.en.notFoundTitle}</h1>
+      <p class="page-description" data-nf-text>{ui.en.notFoundText}</p>
+      <p class="page-description" lang="pt-BR" data-nf-alt>
+        {ui.pt.notFoundTitle} {ui.pt.notFoundText}
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/" data-nf-primary>
+          Home
+          <Arrow />
+        </a>
+        <a class="text-link" href="/projects/" data-nf-secondary>
+          Case studies
+          <Arrow />
+        </a>
+        <a class="text-link" href="/pt/" data-nf-pt-link>
+          Início em português
+          <Arrow />
+        </a>
+      </div>
     </div>
   </section>
 </Base>
 
 <script>
-  // Adapt 404 copy and navigation links to Portuguese when the missing path is under `/pt/`.
+  // Adapt 404 shell (nav, copy and contact headings) to Portuguese when the missing path is under `/pt/`.
   if (location.pathname === '/pt' || location.pathname.startsWith('/pt/')) {
     const root = document.querySelector<HTMLElement>('.not-found');
     if (root) {
@@ -34,17 +54,41 @@ import { ui } from '../i18n';
       const altEl = root.querySelector<HTMLElement>('[data-nf-alt]');
       const primary = root.querySelector<HTMLAnchorElement>('[data-nf-primary]');
       const secondary = root.querySelector<HTMLAnchorElement>('[data-nf-secondary]');
+      const ptLink = root.querySelector<HTMLAnchorElement>('[data-nf-pt-link]');
+
       if (titleEl && root.dataset.ptTitle) titleEl.textContent = root.dataset.ptTitle;
       if (textEl && root.dataset.ptText) textEl.textContent = root.dataset.ptText;
       if (altEl) altEl.hidden = true;
+      if (ptLink) ptLink.hidden = true;
+
       if (primary) {
         primary.href = '/pt/';
-        if (primary.firstChild) primary.firstChild.textContent = root.dataset.ptHome ?? 'Voltar ao início';
+        if (primary.firstChild) primary.firstChild.textContent = `${root.dataset.ptHome ?? 'Voltar ao início'} `;
       }
       if (secondary) {
-        secondary.href = '/pt/blog/';
-        if (secondary.firstChild) secondary.firstChild.textContent = root.dataset.ptLab ?? 'Explorar o lab';
+        secondary.href = '/pt/projects/';
+        if (secondary.firstChild) secondary.firstChild.textContent = `${root.dataset.ptCases ?? 'Ver estudos de caso'} `;
       }
+
+      // Update header navigation destinations & labels to PT so chrome matches body language.
+      const navMap: Record<string, { label?: string; href: string }> = {
+        projects: { label: root.dataset.ptNavProjects, href: '/pt/projects/' },
+        blog: { label: root.dataset.ptNavBlog, href: '/pt/blog/' },
+        about: { label: root.dataset.ptNavAbout, href: '/pt/about/' },
+      };
+      for (const [key, cfg] of Object.entries(navMap)) {
+        const el = document.querySelector<HTMLAnchorElement>(`[data-nav="${key}"]`);
+        if (el) {
+          el.href = cfg.href;
+          if (cfg.label) el.textContent = cfg.label;
+        }
+      }
+      const contactNav = document.querySelector<HTMLAnchorElement>('.nav-contact-link');
+      if (contactNav && root.dataset.ptContact) contactNav.textContent = root.dataset.ptContact;
+      const contactTitle = document.getElementById('contact-title');
+      if (contactTitle && root.dataset.ptContactTitle) contactTitle.textContent = root.dataset.ptContactTitle;
+      const contactText = document.querySelector<HTMLElement>('#contact p');
+      if (contactText && root.dataset.ptContactText) contactText.textContent = root.dataset.ptContactText;
     }
   }
 </script>

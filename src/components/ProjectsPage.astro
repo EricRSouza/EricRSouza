@@ -1,0 +1,33 @@
+---
+/** Dedicated Case Studies page, shared by `/projects/` and `/pt/projects/`. */
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { path, ui, type Lang } from '../i18n';
+import { getPosts } from '../posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = (await getPosts(lang)).filter((p) => p.data.type === 'project');
+---
+
+<Base
+  lang={lang}
+  title={t.projectsTitle}
+  description={t.projectsIntro}
+  alternate={path(lang === 'en' ? 'pt' : 'en', '/projects/')}
+  current="projects"
+>
+  <section class="page-shell container projects-page">
+    <div class="page-intro">
+      <h1>{t.projectsTitle}</h1>
+      <p class="page-description">{t.projectsIntro}</p>
+    </div>
+    <div class="cases-layout">
+      {projects.map((post, index) => <ProjectCard post={post} lead={index === 0} />)}
+    </div>
+  </section>
+</Base>
