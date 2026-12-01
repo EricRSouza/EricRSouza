@@ -12,41 +12,50 @@ const { lang } = Astro.props;
 type Text = Record<Lang, string>;
 
 /** Most recent first; flagship client engagements split for fast executive scanning. */
-const experience: { period: string; role: Text; org: string; summary: Text }[] = [
+const experience: { period: string; role: Text; org: string | Text; summary: Text }[] = [
   {
-    period: '2023 –',
-    role: { en: 'Senior Analytics Engineer / BI Consultant — BEES', pt: 'Analista Sênior de BI & Analytics Engineering — BEES' },
-    org: 'NTT DATA · Client: AB InBev (BEES)',
+    period: '2026 –',
+    role: { en: 'Senior Analytics Engineer', pt: 'Senior Analytics Engineer' },
+    org: { en: 'BEES (internalized via AB InBev)', pt: 'BEES (internalizado via AB InBev)' },
     summary: {
-      en: 'Structure marketing and finance data layers (orders, customer behavior, campaigns, recommendations) in Databricks and SQL, and build executive Power BI products. Fixed DAX memory bottlenecks with Calculation Groups, recovering broken visuals and speeding up a key dashboard by up to 31×.',
-      pt: 'Estruturo camadas de dados de marketing e finanças (pedidos, comportamento de clientes, campanhas e recomendações) em Databricks e SQL, além de dashboards executivos em Power BI. Resolvi gargalos de memória em DAX com Calculation Groups, recuperando gráficos que não carregavam e deixando o painel até 31× mais rápido.',
+      en: 'Joined full time after two years consulting for AB InBev, continuing under BEES after its spin-off into an independent company. Moved from internal large-retailer analytics to external dashboards distributed across all platform partners — leading an architecture-wide semantic-model consolidation across the dashboard fleet (estimated 20–40% total capacity reduction), separately optimizing a specific global report with Calculation Groups (up to 31× faster), and maintaining strict multi-partner governance and Power BI CI/CD (PBIP + GitHub Actions).',
+      pt: 'Internalizado após dois anos de consultoria para a AB InBev, seguindo no BEES após a segmentação em companhia independente. Migrei da frente interna de grandes retailers para dashboards externos distribuídos para todos os parceiros — puxando a reestruturação e unificação de modelos semânticos em toda a base de dashboards (redução estimada de 20% a 40% de capacity total), otimizando em separado um relatório global específico com Calculation Groups (até 31× mais rápido) e cuidando de governança multi-parceiro e CI/CD em Power BI (PBIP + GitHub Actions).',
+    },
+  },
+  {
+    period: '2024 – 2026',
+    role: { en: 'Senior Analytics Engineer / BI Consultant — AB InBev', pt: 'Analista Sênior de BI & Analytics Engineering — AB InBev' },
+    org: { en: 'NTT DATA · Client: AB InBev', pt: 'NTT DATA · Cliente: AB InBev' },
+    summary: {
+      en: 'Helped design the data foundation from day one in Databricks, PySpark, and SQL alongside executive and embedded collaborative sales-projection dashboards for large retailers. Played a key role in rolling out Power BI CI/CD company-wide (PBIP + Git from Azure DevOps to GitHub Actions, including an automated AI PR review agent), supported generative AI adoption, ran analytical housekeeping, and mentored junior and mid-level analysts at NTT DATA.',
+      pt: 'Participei da construção da estrutura de dados desde o início em Databricks, PySpark e SQL, além de dashboards executivos e um painel colaborativo embedded de projeção de vendas para grandes retailers. Atuei na expansão de CI/CD em Power BI para toda a operação (PBIP + Git do Azure DevOps ao GitHub Actions, com agente de IA revisando PRs automaticamente), apoiei a adoção de IA generativa, fiz housekeeping analítico e mentorei analistas juniores e plenos na NTT DATA.',
     },
   },
   {
     period: '2023 – 2024',
     role: { en: 'Senior BI Consultant — Card Operations', pt: 'Consultor Sênior de BI — Operação de Cartões' },
-    org: 'NTT DATA · Client: Visa / Banco XP',
+    org: { en: 'NTT DATA · Client: Visa / Banco XP', pt: 'NTT DATA · Cliente: Visa / Banco XP' },
     summary: {
-      en: 'Mapped every end-to-end card process at Banco XP for Visa and built the analytical models and dashboards behind card delivery, benefits usage, declined transactions, chargebacks, fraud engine, credit and debt renegotiation.',
-      pt: 'Mapeei todos os processos de cartões do Banco XP para a Visa e construí a estrutura analítica e os dashboards de entrega de cartões, uso de benefícios, compras negadas, contestações (chargeback), motor de fraude, crédito e renegociação de dívidas.',
+      en: 'Mapped every end-to-end card process at Banco XP for Visa and built medallion-architecture pipelines (Databricks, PySpark, SQL) and Power BI analytics covering delivery, benefits usage, declined transactions, chargebacks, fraud engine, credit, debt renegotiation, anomaly/internal-fraud monitoring, and benefit reconciliations.',
+      pt: 'Mapeei de ponta a ponta os processos de cartões do Banco XP para a Visa e construí pipelines em arquitetura medalhão (Databricks, PySpark, SQL) e dashboards em Power BI cobrindo entrega, uso de benefícios, compras negadas, chargebacks, motor de fraude, crédito, renegociação de dívidas, monitoramento de anomalias/fraudes internas e conciliações de benefícios.',
     },
   },
   {
     period: '2022 – 2023',
     role: { en: 'Business Intelligence Analyst', pt: 'Analista de Business Intelligence' },
-    org: 'Grupo Senff',
+    org: 'Banco Senff',
     summary: {
-      en: 'Mentored junior analysts, worked across multiple databases and data lakes, migrated legacy reports to Power BI, built REST API data ingestion pipelines and established team documentation standards.',
-      pt: 'Orientei analistas juniores, atuei em múltiplos bancos de dados e data lakes, liderei a migração dos dashboards da empresa para Power BI, extraí dados via APIs REST e estabeleci um padrão de documentação técnica.',
+      en: 'Worked at high-volume banking scale: led QlikView-to-Power BI migrations and transaction performance tuning, built an end-to-end customer consent pipeline in Python (paginated REST API, incremental DB load, Polars), helped set up an on-premises data gateway cluster, standardized table documentation, ran internal Power BI mini-courses, and mentored junior analysts.',
+      pt: 'Atuei em escala bancária com alto volume: conduzi migrações do QlikView para Power BI com otimização de performance transacional, construí uma pipeline completa de consentimento em Python (API REST paginada, carga incremental no banco, Polars), apoiei a implantação de um cluster de gateway de dados local, padronizei documentação de tabelas, dei mini-cursos internos de Power BI e mentorei analistas juniores.',
     },
   },
   {
     period: '2020 – 2022',
-    role: { en: 'Business Intelligence Analyst', pt: 'Analista de Business Intelligence' },
+    role: { en: 'Data & Process Consultant / BI Analyst', pt: 'Consultor de Dados & Processos / Analista de BI' },
     org: 'Aura Pharma',
     summary: {
-      en: 'Built ETL pipelines from unstructured patient data, dimensional models, KPIs and automated reports that improved customer experience and retention. Also led web and e-commerce deliveries with Scrum and Kanban.',
-      pt: 'Construí pipelines de ETL a partir de fontes não estruturadas de dados de pacientes, modelos dimensionais, KPIs e relatórios automatizados para experiência e retenção. Também conduzi projetos de sites e e-commerce com Scrum e Kanban.',
+      en: 'Structured client and patient onboarding flows, mapped data capture across each process step and the website, organized internal audiovisual production workflows, and built ETL pipelines, dimensional models, and KPIs.',
+      pt: 'Estruturei o fluxo de entrada de clientes e pacientes, mapeei a captação de dados em cada etapa do processo e no site, organizei a produção audiovisual interna e construí pipelines de ETL, modelos dimensionais e KPIs.',
     },
   },
   {
@@ -54,17 +63,17 @@ const experience: { period: string; role: Text; org: string; summary: Text }[] =
     role: { en: 'Data Analyst (Independent projects)', pt: 'Analista de Dados (Projetos independentes)' },
     org: 'Porteiros no Comando · Clube do Audiovisual',
     summary: {
-      en: 'Cleaned and validated an 8,000+ customer base and delivered financial ETL pipelines, Power BI dashboards and hands-on team training.',
+      en: 'Cleaned and validated an 8,000+ customer base and delivered financial ETL pipelines, Power BI dashboards, and hands-on team training.',
       pt: 'Limpeza e validação de uma base com mais de 8.000 clientes, além de ETL financeiro, dashboards em Power BI e treinamento de equipe.',
     },
   },
   {
     period: '2015 – 2019',
-    role: { en: 'Before analytics', pt: 'Antes de dados' },
+    role: { en: 'Civil Engineering Intern & Before Analytics', pt: 'Estágio em Engenharia Civil & Antes de Dados' },
     org: 'Prefeitura de Piraquara · Indústria',
     summary: {
-      en: 'Automated material quotation workflows and reported directly to the infrastructure secretary during a civil engineering internship, and tracked manufacturing inventory. Both roles pushed me toward automation and data systems.',
-      pt: 'Automatizei cotações de materiais e apresentei relatórios ao secretário de infraestrutura durante estágio em engenharia civil, além de controlar estoques na indústria. Foram esses problemas práticos que me puxaram para dados e automação.',
+      en: 'Supported the Secretary of Infrastructure at Piraquara City Hall with analyses across public works and projects, mapping the workflow and building a database that automated financial and schedule tracking across connected departments.',
+      pt: 'Apoiei o secretário de infraestrutura da Prefeitura de Piraquara nas análises do setor de obras e projetos, mapeando o processo e construindo um banco de dados que automatizou a parte financeira e de datas nos setores correlatos.',
     },
   },
 ];
@@ -72,11 +81,10 @@ const experience: { period: string; role: Text; org: string; summary: Text }[] =
 const text = {
   en: {
     title: 'About',
-    roleBadge: 'Senior Analytics Engineer · Brazil',
+    roleBadge: 'Senior Analytics Engineer · BEES',
     intro: [
-      'I’m Eric Ramos Souza. My path into data didn’t start in computer science — it started in civil engineering, exploring software like AutoCAD, Revit, TQS, MS Project, ClickUp, and Trello. Around 2012–2013 I ran into Excel, kept pulling at the thread, and discovered an entire field I didn’t know existed.',
-      'From there I went deeper layer by layer: BI and Power BI, SQL and database structure and performance, Python and pandas for automation, then Databricks, medallion architecture, PySpark, and a postgraduate specialization in Data Science & Big Data.',
-      'In parallel, I study business, project, and process management. Good data work starts with mapping how a process actually runs and knowing what the company needs to measure at each step to reach its goals.',
+      'I’m Eric Ramos Souza, a Senior Analytics Engineer at BEES working on partner-facing data products at scale — Databricks, PySpark, SQL, Python, Power BI semantic modeling, and PBIP CI/CD.',
+      'I studied civil engineering at PUCPR and moved into data through software and process automation, growing across an MBA at FGV, banking pipelines at Banco Senff, multinational engagements via NTT DATA (Visa/Banco XP and AB InBev), and a Data Science & Big Data specialization at UFPR.',
     ],
     storyLink: 'Read the full story on the blog',
     storyHref: '/blog/from-civil-engineering-to-data/',
@@ -88,9 +96,9 @@ const text = {
     ],
     stackTitle: 'Technical stack',
     stack: [
-      ['Semantic layer & BI', 'Power BI, DAX, Calculation Groups, DAX Studio, Tableau, Qlik'],
-      ['Data & Lakehouse', 'Databricks, PySpark, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
-      ['Code & Automation', 'Python, pandas, REST APIs, R, VBA, Google Analytics / GTM'],
+      ['Semantic layer & BI', 'Power BI, DAX, Calculation Groups, PBIP, CI/CD (GitHub Actions / Azure DevOps), DAX Studio, Tableau, Qlik'],
+      ['Data & Lakehouse', 'Databricks, PySpark, SQL, Medallion architecture, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
+      ['Code & Automation', 'Python, pandas, Polars, REST APIs, Generative AI workflows, R, VBA, Google Analytics / GTM'],
       ['Management & Process', 'Business management, process mapping, Scrum, Kanban, MS Project, ClickUp'],
     ],
     expTitle: 'Experience',
@@ -98,11 +106,10 @@ const text = {
   },
   pt: {
     title: 'Sobre',
-    roleBadge: 'Senior Analytics Engineer · Brasil',
+    roleBadge: 'Senior Analytics Engineer · BEES',
     intro: [
-      'Sou Eric Ramos Souza. Não cheguei na área de dados pela computação — vim da engenharia civil, sempre curioso por softwares como AutoCAD, Revit, TQS, MS Project, ClickUp e Trello. Lá por 2012–2013 esbarrei no Excel, fui puxando o fio e descobri uma área inteira que eu nem sabia que existia.',
-      'Dali em diante fui me aprofundando em camadas: BI e Power BI, bancos de dados, SQL, modelagem semântica e performance, Python com pandas para automação e tratamento de dados, até chegar em Databricks, arquitetura medalhão, PySpark e pós-graduação em Data Science e Big Data.',
-      'Em paralelo, estudo gestão empresarial, gestão de projetos e gestão de processos. Trabalhar bem com dados começa antes da query: é entender o processo de ponta a ponta, mapear cada etapa e enxergar o que a empresa precisa acompanhar para atingir seus objetivos.',
+      'Sou Eric Ramos Souza, Senior Analytics Engineer no BEES, trabalhando com produtos de dados distribuídos para parceiros em escala — Databricks, PySpark, SQL, Python, modelagem semântica em Power BI e CI/CD com PBIP.',
+      'Me formei em engenharia civil pela PUCPR e entrei em dados por curiosidade por softwares e processos, crescendo entre um MBA na FGV, pipelines bancárias no Banco Senff, operações multinacionais pela NTT DATA (Visa/Banco XP e AB InBev) e especialização em Data Science e Big Data na UFPR.',
     ],
     storyLink: 'Ler a história completa no blog',
     storyHref: '/blog/from-civil-engineering-to-data/',
@@ -114,9 +121,9 @@ const text = {
     ],
     stackTitle: 'Stack e áreas de estudo',
     stack: [
-      ['Camada semântica & BI', 'Power BI, DAX, Calculation Groups, DAX Studio, Tableau, Qlik'],
-      ['Dados & Lakehouse', 'Databricks, PySpark, SQL, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
-      ['Código & Automação', 'Python, pandas, APIs REST, R, VBA, Google Analytics / GTM'],
+      ['Camada semântica & BI', 'Power BI, DAX, Calculation Groups, PBIP, CI/CD (GitHub Actions / Azure DevOps), DAX Studio, Tableau, Qlik'],
+      ['Dados & Lakehouse', 'Databricks, PySpark, SQL, Arquitetura medalhão, Dremio, BigQuery, PostgreSQL, SQL Server, MySQL'],
+      ['Código & Automação', 'Python, pandas, Polars, APIs REST, automações com IA generativa, R, VBA, Google Analytics / GTM'],
       ['Gestão & Processos', 'Gestão empresarial, mapeamento de processos, Scrum, Kanban, MS Project, ClickUp'],
     ],
     expTitle: 'Experiência',
@@ -182,7 +189,7 @@ const text = {
                 <span class="timeline-period">{job.period}</span>
                 <div>
                   <h3>{job.role[lang]}</h3>
-                  {job.org && <p class="timeline-org">{job.org}</p>}
+                  {job.org && <p class="timeline-org">{typeof job.org === 'string' ? job.org : job.org[lang]}</p>}
                   <p>{job.summary[lang]}</p>
                 </div>
               </li>

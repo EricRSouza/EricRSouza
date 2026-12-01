@@ -1,35 +1,73 @@
 ---
-title: Da engenharia civil aos dados — como o Excel abriu um caminho que eu nem sabia que existia
-description: Como a curiosidade por softwares na faculdade me levou do AutoCAD e do Excel ao Power BI, SQL, Python e Databricks — e por que estudo gestão junto com dados.
-date: 2026-11-29
+title: Da engenharia civil aos dados — como cheguei a Analytics Engineering em escala
+description: Do Excel na graduação em engenharia civil até o BEES — passando por Banco Senff, NTT DATA (Visa/Banco XP e AB InBev), pipelines em Python e Databricks, CI/CD em Power BI e dashboards para parceiros.
+date: 2026-12-01
 type: article
-kicker: Trajetória · Dados & Gestão
-tags: [Carreira, Dados, Gestão, Processos]
+kicker: Trajetória · Dados & Engenharia
+tags: [Carreira, Dados, Power BI, Databricks, Python, Gestão]
 featured: false
 ---
 
-Eu sou formado em engenharia civil pela PUCPR, e desde o começo da graduação o que mais chamava a minha atenção eram os softwares. Não ficava só no básico que a disciplina pedia: eu gostava de abrir as ferramentas e ver até onde elas iam.
+Hoje trabalho como Senior Analytics Engineer no **BEES**, cuidando de produtos de dados distribuídos diretamente para parceiros comerciais externos. No dia a dia, isso envolve alto volume de dados, governança e isolamento entre clientes, modelos semânticos em Power BI versionados com **PBIP** e **CI/CD no GitHub Actions**, pipelines em **Databricks** e **PySpark**, **SQL** e **Python**.
 
-Ao longo da faculdade, estudei bastante software ligado à engenharia — AutoCAD, Revit para modelagem 3D em BIM, TQS para cálculo estrutural. Também fui atrás de ferramentas de gestão de projetos, tanto para projetos maiores em cascata, como o Microsoft Project, quanto para rotinas ágeis, como ClickUp e Trello.
+Não cheguei aí por um caminho tradicional de TI. Me formei em engenharia civil, comecei fuçando softwares na faculdade e fui entrando em cada camada técnica — bancos de dados, Python, engenharia de dados, CI/CD, IA generativa — conforme os problemas dos projetos foram exigindo mais do que eu sabia até então.
 
-## A curva que eu não esperava: Excel
+## A base: Engenharia Civil, Piraquara e MBA na FGV
 
-Lá por 2012 ou 2013, no meio dessa rotina de testar softwares, esbarrei no Excel. A princípio parecia só mais uma ferramenta da faculdade, mas quanto mais eu estudava, mais profundidade aparecia. Cada recurso que eu aprendia abria espaço para outro.
+Durante a graduação em engenharia civil na **PUCPR**, o que mais me puxava atenção eram os softwares — AutoCAD, Revit em 3D/BIM, TQS para cálculo estrutural e ferramentas de gestão como Microsoft Project, ClickUp e Trello. Lá por 2012 ou 2013 acabei mergulhando no Excel, descobri que existia uma profissão inteira dedicada a dados e logo conheci o Power BI. Cheguei a cogitar trocar de curso para TI, mas desisti: a engenharia já me dava uma base forte em cálculo, estatística, raciocínio lógico e projetos de grande porte, e a parte de tecnologia eu já estudava em paralelo. Quando me formei, eu já tinha certeza de que queria trabalhar com dados.
 
-Até então eu nem sabia que existia uma área de dados. Quando percebi que tinha uma profissão inteira por trás daquilo que me prendia no Excel, alguma coisa virou. Dali em diante eu não parei mais de puxar esse fio.
+Ainda na faculdade, entrei como estagiário na **Prefeitura de Piraquara** para apoiar o secretário de infraestrutura nas análises do setor de obras e projetos. Meu principal trabalho ali foi mapear todo o processo do setor e estruturar um banco de dados que automatizou as informações financeiras e de datas para todas as áreas ligadas àquela cadeia — eliminando redigitações manuais entre medições de campo, aprovações, Portal da Transparência e relatórios do secretário. Foi esse projeto que me mostrou o limite das planilhas e me levou direto para modelagem relacional e SQL.
 
-## Indo mais fundo, camada por camada
+Depois de formado, trabalhei como consultor de dados e processos, incluindo um projeto estruturando o fluxo de atendimento, captação de dados e produção audiovisual na **Aura Pharma**, além de limpeza de bases para outros clientes. Ver empresas diferentes por dentro me mostrou uma lacuna clara: eu precisava entender melhor como um negócio opera de ponta a ponta — estrutura empresarial, dores de cada área e quais métricas realmente guiam decisões. Por isso fiz o **MBA em Gestão Empresarial pela FGV** logo antes de entrar no setor bancário.
 
-A curiosidade que começou nas planilhas foi me levando para camadas cada vez mais fundas. Primeiro veio o mundo de Business Intelligence e o Power BI. Logo ficou claro que só construir tela não bastava: para o painel responder bem, eu precisava entender o que acontecia por baixo.
+## Banco Senff: escala bancária, pipelines e uma lição cedo
 
-Passei a estudar bancos de dados e SQL — não só como escrever consultas, mas como um banco é estruturado, como funcionam modelos de dados, modelos semânticos e o que faz uma consulta ganhar ou perder performance. Um tempo depois entrei em Python, usando a linguagem para automações e `pandas` para tratamento de dados.
+Fiquei cerca de dez meses no **Banco Senff**, mas o salto técnico e de ritmo foi grande. Em banco, o volume transacional expõe qualquer modelagem mal pensada muito rápido.
 
-Quando o volume e a complexidade cresceram, fui atrás de estruturas mais robustas: Databricks, arquitetura medalhão, pipelines de dados e PySpark. Mais adiante fiz a Especialização em Data Science e Big Data na UFPR, para somar uma base mais sólida de estatística e machine learning ao que eu já vinha construindo no dia a dia.
+Quando entrei, a empresa estava migrando relatórios do **QlikView para o Power BI**. Vários painéis, principalmente os de transações com granularidade muito alta, quebravam de performance quando eram portados direto para o Power BI. Boa parte da minha rotina passou a ser investigar esses gargalos, reestruturar tabelas de origem, remodelar os dados e reconstruir os relatórios para aguentar o volume.
 
-## Por que estudo gestão em paralelo a dados
+Um dos projetos que mais gostei de construir ali foi uma pipeline completa de consentimento de clientes. O objetivo era mapear quais usuários tinham dado consentimento ativo para uso dos dados e aplicar esse filtro na camada analítica. Peguei o problema do zero: escrevi a extração em **Python** consumindo uma **API REST paginada**, montei a carga incremental para o banco de dados, estruturei as tabelas e fiz o cruzamento com a base de clientes para garantir que as análises só considerassem consentimentos válidos. Foi também nessa fase que o Python virou ferramenta diária — e comecei a estudar **Polars** para ganhar velocidade onde o `pandas` começava a pesar.
 
-Uma parte grande de quem eu sou profissionalmente vem de estudar, ao mesmo tempo, gestão empresarial, gestão de projetos e gestão de processos — inclusive com um MBA em Gestão Empresarial pela FGV.
+Além das entregas de projeto, acabei puxando várias melhorias para o próprio setor: padronização da documentação das tabelas, mentoria para analistas juniores, mini-cursos de Power BI para outras áreas (Power BI Service, modelagem básica e medidas DAX) e apoio na implantação de um **cluster de gateway de dados local** (*on-premises data gateway cluster*) — permitindo distribuir leituras e atualizações entre mais de uma máquina com balanceamento de carga e alta disponibilidade.
 
-Para mim essas áreas não são um complemento distante de dados; elas andam coladas. Trabalhar com dados envolve entender o processo de verdade, mapear todas as etapas da operação, ouvir o que a empresa realmente precisa e descobrir o que vale medir em cada ponto para que ela consiga atingir seus objetivos. Sem esse olhar, é fácil construir pipelines bem feitos e painéis bonitos que respondem a perguntas que ninguém precisava fazer.
+Também levei uma lição importante logo no começo. Herdei um dashboard comercial parado havia mais de seis meses porque o analista anterior tinha saído. Passei tempo demais tentando fazer funcionar uma métrica específica que a área comercial insistia que precisava, porque outro setor já mostrava aquele número em um painel. Quando finalmente fui conversar com o outro setor para entender como aquilo era calculado, descobrimos que o número deles estava errado — a informação que o comercial queria simplesmente não existia na base. Desde então, antes de insistir em um requisito travado, eu valido a origem do dado e converso com quem produz a tabela na ponta.
 
-Olhando para trás, faz sentido que a engenharia civil (PUCPR), a gestão empresarial (FGV) e Data Science e Big Data (UFPR) tenham se encontrado no mesmo trabalho. Eu cheguei em dados pela curiosidade por ferramentas, mas fiquei porque gostei de entender como sistemas e empresas funcionam por dentro — e transformar isso em algo claro o suficiente para alguém tomar uma decisão melhor.
+## NTT DATA · Visa e Banco XP: a entrada em Engenharia de Dados
+
+Do Senff fui para a **NTT DATA**, trabalhando em operações multinacionais. O primeiro projeto foi para a **Visa**, em parceria com o **Banco XP**, mapeando toda a operação de cartões do banco: entrega, uso de benefícios, compras negadas, chargebacks, motor de fraude, crédito e renegociação de dívidas.
+
+O ambiente já rodava em **Databricks** e **PySpark** com **arquitetura medalhão**. O que mais acelerou minha curva ali foi trabalhar lado a lado com um engenheiro de dados com mais de 15 anos de experiência. Conviver diariamente com alguém desse nível mudou como eu enxergava o trabalho: passei a prestar muito mais atenção em como as camadas precisavam ser separadas, como pipelines deveriam ser orquestrados e como evitar que regras de negócio virassem remendo na camada de BI.
+
+Além dos relatórios executivos, atuei em frentes bem voltadas para controle operacional e investigação. Construí um dashboard voltado para **detecção de possíveis fraudes internas** em fluxos onde o sistema não conseguia impor travas rígidas no código — o painel monitorava padrões anômalos no processo e sinalizava os casos suspeitos para revisão humana. Em paralelo, investigações profundas cruzando tabelas e regras de benefícios permitiram identificar falhas silenciosas de processo e desenvolvimento que geravam perdas financeiras relevantes antes que continuassem acumulando.
+
+## NTT DATA · AB InBev: arquitetura do zero, CI/CD em Power BI e IA generativa
+
+Depois desse projeto, passei dois anos alocado na **AB InBev**, ainda pela NTT DATA. Entrei em uma iniciativa nova bem no começo e participei de todo o desenho da estrutura de dados: como os dados eram ingeridos, como a arquitetura e as tabelas eram organizadas e como tudo era consumido na ponta. Em paralelo, fiz a **Especialização em Data Science e Big Data pela UFPR** para consolidar estatística, Machine Learning e modelos de IA.
+
+Na frente de **large retailers**, a maior parte dos dashboards atendia times internos — desde a diretoria acompanhando a performance da plataforma e dos produtos até o time comercial se preparando para reuniões com parceiros, vendo metas e oportunidades. Um dos casos que mais se destacou foi um **dashboard colaborativo de projeção de vendas embutido (*embedded*) dentro da plataforma**, usado tanto pelo time interno quanto pelo próprio parceiro. Todo início de mês o parceiro definia o volume previsto de compra, e entregas abaixo do acordado geravam risco de multas e disputas contratuais — mesmo quando o próprio ritmo de pedidos do cliente variava ao longo do mês. O painel permitiu acompanhar em conjunto o pedido real frente ao planejado, alinhando expectativas mais cedo, ajudando no planejamento de demanda das fábricas e reduzindo drasticamente a exposição a ações legais e multas.
+
+Fora das entregas do dia a dia, me envolvi forte em duas frentes transversais de engenharia:
+
+- **CI/CD em Power BI em escala:** com muitos desenvolvedores trabalhando em paralelo, equipes diferentes tinham padrões diferentes, não havia histórico confiável do que era editado e reverter um erro em produção era lento e arriscado. Como o meu time já trabalhava com **PBIP + Git no Azure DevOps** desde o começo da consultoria, entrei cedo no projeto corporativo para expandir esse fluxo para toda a empresa — ajudando a definir guidelines, testar o processo, acompanhar a migração para **GitHub e GitHub Actions** e apoiar outros times na adoção. Hoje esse fluxo roda em todo o **BEES**.
+- **IA generativa aplicada ao fluxo de engenharia:** participei da frente de adoção de IA generativa para ensinar times e automatizar rotinas. Um exemplo direto entrou dentro desse próprio pipeline de CI/CD: toda *Pull Request* dispara um agente de IA que lê as alterações feitas no projeto Power BI, publica um resumo na PR e categoriza possíveis erros, riscos e pontos de atenção com sugestões de ajuste antes do merge.
+
+Nesse período também atuei em frentes de *housekeeping* analítico e mentorei analistas juniores e plenos dentro da própria NTT DATA.
+
+## BEES: internalização e o salto para produtos externos
+
+No fim desses dois anos de consultoria, a **AB InBev** me convidou para ser internalizado. Pouco depois, o **BEES** se separou como uma companhia independente, e eu segui dentro do BEES. Estou há cerca de quatro meses nessa nova fase e mudei completamente de escopo: saí da frente voltada para grandes varejistas e entrei no time responsável pelos **dashboards distribuídos para todos os parceiros**.
+
+A diferença de complexidade em relação ao trabalho anterior é grande. Antes, quase todo stakeholder era interno. Agora, **todos os dashboards que mantemos são consumidos por clientes e parceiros comerciais externos** — empresas que pagam para usar a plataforma. Na prática, isso muda o peso de cada decisão técnica:
+
+- **Escala e urgência:** o volume de dados reúne todos os parceiros, a quantidade de painéis sob manutenção é muito maior e qualquer lentidão ou número inconsistente aparece direto na tela de quem paga pelo produto.
+- **Governança e isolamento de dados:** o risco de vazamento entre parceiros é um ponto extremamente sensível; nenhuma alteração sobe sem revisão cuidadosa.
+- **Visão de produto para múltiplos clientes:** nada ali é feito sob medida para um único parceiro. Quando surge uma necessidade nova, precisamos entender o padrão entre vários clientes e desenhar uma solução que faça sentido para todo mundo ao mesmo tempo.
+
+Mesmo nesses primeiros meses, já atuei em duas frentes bem distintas — uma olhando para a arquitetura de todos os dashboards como um todo, e outra bem cirúrgica em um único relatório:
+
+1. **Redução de *capacity* na estrutura geral dos dashboards:** olhando o conjunto completo de relatórios da operação, identifiquei que a arquitetura atual forçava a duplicação de vários painéis parecidos. Propus reestruturar essa camada unificando modelos semânticos similares — uma mudança estrutural no ecossistema inteiro, já em implementação, com redução estimada de **20% a 40% no consumo total de *capacity***.
+2. **Otimização pontual em um dashboard global específico:** em paralelo, investiguei um único relatório que sofria com consumo de memória em DAX a ponto de vários gráficos nem carregarem. Reestruturando a camada de cálculo desse painel com **Calculation Groups**, os visuais voltaram a abrir e o carregamento ficou **até 31× mais rápido**.
+
+---
+
+Se quiser ver como esse tipo de trabalho aparece no detalhe técnico, tenho dois estudos de caso anonimizados aqui no site: [como deixei um dashboard em Power BI até 31× mais rápido](/pt/blog/power-bi-dax-31x-faster/) e [como uma conciliação em SQL encontrou um vazamento de cashback](/pt/blog/cashback-anomaly-investigation/).
