@@ -1,35 +1,73 @@
 ---
-title: From civil engineering to data — how Excel opened a field I didn’t know existed
-description: How a curiosity for software during college took me from AutoCAD and Excel to Power BI, SQL, Python, and Databricks — and why I study management alongside data.
-date: 2026-11-29
+title: From civil engineering to data — how I got to Analytics Engineering at scale
+description: From college Excel spreadsheets to BEES — through Banco Senff, NTT DATA (Visa/Banco XP and AB InBev), Python and Databricks pipelines, Power BI CI/CD, and partner-facing analytics.
+date: 2026-12-01
 type: article
-kicker: Background · Data & Management
-tags: [Career, Data, Management, Processes]
+kicker: Background · Data & Engineering
+tags: [Career, Data, Power BI, Databricks, Python, Management]
 featured: false
 ---
 
-I graduated in civil engineering from PUCPR, and from the start of college, software was what drew me in most. I wasn’t satisfied with just enough to pass a class — I liked opening tools up and seeing how far they could go.
+Today I work as a Senior Analytics Engineer at **BEES**, building and maintaining data products distributed directly to external commercial partners. Day to day, that means high data volumes, strict partner-level governance and isolation, Power BI semantic models versioned with **PBIP** and **GitHub Actions CI/CD**, **Databricks** and **PySpark** pipelines, **SQL**, and **Python**.
 
-During college I spent a lot of time learning engineering software: AutoCAD, Revit for 3D BIM modeling, and TQS for structural engineering. I also got into project management tools, from Microsoft Project for large waterfall schedules to ClickUp and Trello for agile work.
+I didn’t take a standard IT route to get here. I graduated in civil engineering, got hooked on software during college, and picked up each technical layer — databases, Python, data engineering, CI/CD, generative AI — as real projects outgrew whatever tools I was using at the time.
 
-## The turn I didn’t expect: Excel
+## The base: Civil Engineering, Piraquara City Hall, and an MBA at FGV
 
-Around 2012 or 2013, while exploring all those tools, I ran into Excel. At first it looked like just another utility, but the deeper I went, the more depth kept showing up. Every layer I figured out pointed to another one underneath.
+During my civil engineering degree at **PUCPR**, software was what grabbed my attention most — AutoCAD, Revit for 3D BIM modeling, TQS for structural calculation, and project tools like Microsoft Project, ClickUp, and Trello. Around 2012 or 2013 I got deep into Excel, realized there was an entire profession built around data, and soon ran into Power BI. I briefly considered switching to an IT degree, then decided against it: civil engineering was already giving me calculus, statistics, logical thinking, and large-project discipline, while I could learn the tech side in parallel. By graduation, I had no doubt I wanted to work in data.
 
-Up to that point, I didn’t even know the data field existed. Realizing there was an entire discipline behind what had hooked me in Excel changed the direction of my career, and I’ve been following that thread ever since.
+Still in college, I was hired as an intern at the **City Hall of Piraquara** to support the Secretary of Infrastructure with analyses across the public works and projects department. My main project there was mapping the full workflow and building a database that automated financial and schedule tracking across every connected department — replacing manual handoffs between field measurements, approvals, the Transparency Portal, and executive reports. That project showed me where spreadsheets hit a wall and pushed me straight into relational modeling and SQL.
 
-## Going deeper, one layer at a time
+After graduating, I worked as an independent data and process consultant — structuring client onboarding, website data capture, and audiovisual production workflows at **Aura Pharma**, alongside cleaning up messy datasets for other clients. Seeing different businesses from the inside pointed to a clear gap on my side: I needed to understand how companies actually run across departments and which metrics drive real decisions. That led me to complete an **MBA in Business Management at FGV** right before moving into banking.
 
-That curiosity moved me steadily down the stack. First came Business Intelligence and Power BI. Soon enough it became obvious that building visuals wasn’t enough on its own: if a report needed to be trustworthy and fast, I had to understand what sat underneath it.
+## Banco Senff: banking scale, pipelines, and an early hard lesson
 
-So I went into databases and SQL — how databases are structured, data modeling, semantic models, and what drives query performance. Later I picked up Python, using it for automation and `pandas` for data processing.
+I spent around ten months at **Banco Senff**, and the jump in scale and pace was immediate. In a bank, transaction volume exposes sloppy modeling fast.
 
-As the problems got bigger, I moved toward heavier platforms: Databricks, medallion architecture, data pipelines, and PySpark. Later on, I completed a Postgraduate Specialization in Data Science and Big Data at UFPR to add a stronger foundation in statistics and machine learning to what I was already building in production.
+When I joined, the company was migrating reports from **QlikView to Power BI**. Several apps — especially high-granularity transaction reports — broke down on performance when moved straight into Power BI. A large share of my work involved diagnosing those bottlenecks, restructuring source tables, remodeling data, and rebuilding dashboards so they could hold up under banking load.
 
-## Why I study management alongside data
+One of my favorite projects there was building an end-to-end customer consent pipeline. The goal was to track which users had active consent for data usage and enforce that filter across analytical tables. I built the full flow: writing a **Python** extractor against a **paginated REST API**, loading records incrementally into the database, structuring the tables, and joining them into the customer model so analyses only included valid consents. That was also when Python became part of my daily routine, and when I started exploring **Polars** for cases where `pandas` started slowing down.
 
-A big part of how I work comes from studying business management, project management, and process management in parallel — including an MBA in Business Management from FGV.
+Outside regular deliveries, I pushed several improvements across the department: standardizing table documentation, mentoring junior analysts, running internal Power BI mini-courses for other areas (Power BI Service, basic modeling, and DAX), and helping set up an **on-premises data gateway cluster** — distributing reads and refreshes across multiple machines for load balancing and high availability.
 
-To me, those fields aren’t separate from data; they are tightly connected. Doing good data work means understanding the operation, mapping every step of a process, knowing what the business actually needs, and figuring out what has to be measured at each stage so the company can reach its goals. Without that lens, it is easy to build clean pipelines and polished dashboards that answer questions nobody needed answered.
+I also picked up a lesson there that stayed with me. Early on, I inherited a commercial dashboard that had been stalled for over six months after a previous analyst left. I spent far too long trying to make one specific metric work because the commercial team insisted another department already showed it. When I finally sat down with that other team to trace how their number was built, we found theirs was wrong — the underlying data the commercial team wanted didn’t actually exist. Ever since, whenever a requirement stays stuck, I verify the upstream source and talk to the people producing the tables before sinking weeks into workarounds.
 
-Looking back, it makes sense that civil engineering (PUCPR), business management (FGV), and Data Science & Big Data (UFPR) converged in the same work. Curiosity about software is what brought me into data, and figuring out how real operations work — and making them clear enough to act on — is what has kept me here.
+## NTT DATA · Visa & Banco XP: stepping into Data Engineering
+
+From Senff I joined **NTT DATA**, moving into multinational operations. My first project was for **Visa**, in partnership with **Banco XP**, mapping the bank’s full card lifecycle: card delivery, benefits usage, declined purchases, chargebacks, fraud engine, credit, and debt renegotiation.
+
+The environment already ran on **Databricks** and **PySpark** using a **medallion architecture**. What sped up my growth most there was working side by side with a data engineer who had over 15 years of experience. Seeing how he approached problems every day changed how I thought about data work — paying much closer attention to layer boundaries, pipeline orchestration, and fixing logic upstream instead of patching it in BI.
+
+Beyond executive reporting, I worked on operational controls and investigative analytics. I built a dashboard designed to flag **potential internal fraud** in processes where hard system blocks couldn’t be coded directly — monitoring unusual behavioral patterns and surfacing suspicious cases for human review. Alongside that, deep table-level reconciliations across card benefits helped uncover silent process and development bugs that were causing significant financial leakage before they could keep compounding.
+
+## NTT DATA · AB InBev: architecture from day one, Power BI CI/CD, and generative AI
+
+Next, I spent two years consulting for **AB InBev**, still through NTT DATA. I joined a new initiative right at the start and took part in designing the full data foundation — from how data was ingested and modeled to how tables were consumed downstream. In parallel, I completed my **Postgraduate Specialization in Data Science & Big Data at UFPR** to strengthen my base in statistics, Machine Learning, and AI models.
+
+On the **large retailers** front, most dashboards served internal teams — leadership tracking product and platform performance, and commercial teams preparing partner meetings around targets and opportunities. One standout delivery went further: a **collaborative sales-projection dashboard embedded directly inside the platform**, shared by both internal teams and the partner. At the start of each month, partners committed to an expected purchase volume, and falling short on delivery exposed the company to contractual penalties and legal disputes — even when the partner’s own ordering pace shifted mid-month. The embedded view gave both sides live visibility into actual orders versus plan, aligning expectations earlier, supporting factory demand planning, and sharply reducing legal and penalty exposure.
+
+Outside project delivery, I took an active role in two cross-team engineering initiatives:
+
+- **Power BI CI/CD at company scale:** with many developers editing reports in parallel, squads followed different conventions, there was no reliable version history, and rolling back a broken production change was slow and risky. Because my squad had been running **PBIP + Git in Azure DevOps** from day one of the engagement, I joined the company-wide rollout early — helping define guidelines, testing workflows, migrating to **GitHub and GitHub Actions**, and supporting other squads during adoption. Today that workflow runs across **BEES**.
+- **Generative AI in the engineering workflow:** I also helped teams adopt generative AI to automate day-to-day processes. One concrete piece lives directly inside that same CI/CD pipeline: every pull request triggers an AI review agent that reads the Power BI changes, posts a summary comment on the PR, and categorizes potential bugs, risks, and attention points with suggested fixes before merge.
+
+During those two years I also contributed to analytical housekeeping and mentored junior and mid-level analysts inside NTT DATA.
+
+## BEES: joining full time and scaling to external partners
+
+At the end of those two years, **AB InBev** invited me to join full time. Shortly afterward, **BEES** spun off as an independent company, and I stayed under BEES. Four months into this new chapter, my scope shifted completely: from internal large-retailer analytics to the team responsible for **dashboards distributed across all platform partners**.
+
+The complexity jump is real. Previously, almost every stakeholder sat inside the company. Now, **every dashboard we build and maintain is consumed externally by paying clients and commercial partners**. That raises the bar across every technical decision:
+
+- **Scale and urgency:** data volume spans all partners, the fleet of maintained dashboards is much larger, and any slowdown or mismatch shows up directly in front of paying customers.
+- **Governance and data isolation:** preventing cross-partner data leakage is non-negotiable; every edit has to be carefully thought through and verified before release.
+- **Multi-partner product design:** nothing is custom-built for a single partner. Adding new information means understanding needs across multiple partners and designing a clean solution that serves all of them without turning the product into one-off clutter.
+
+Even within these first four months, I’ve worked across two very different levels — one restructuring how the entire fleet of dashboards is organized, and another focused deeply on a single report:
+
+1. **Capacity reduction across the overall dashboard architecture:** looking at the full set of dashboards in production, I saw that the current layout forced heavy duplication across similar reports. I proposed restructuring that layer by unifying overlapping semantic models across the platform — a structural effort now underway, with an estimated **20% to 40% reduction in total Power BI capacity usage**.
+2. **Targeted optimization on one specific global dashboard:** separately, I diagnosed a single production report under severe DAX memory pressure where several visuals stopped loading altogether. Restructuring that report’s calculation layer with **Calculation Groups** recovered the broken visuals and made it **up to 31× faster**.
+
+---
+
+If you want to see the technical breakdown behind this kind of work, I have two anonymized case studies here on the site: [how I made a Power BI dashboard up to 31× faster](/blog/power-bi-dax-31x-faster/) and [how SQL reconciliation uncovered a cashback leak](/blog/cashback-anomaly-investigation/).
