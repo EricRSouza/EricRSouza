@@ -2,7 +2,7 @@
 
 Eric Ramos Souza's personal site: projects, articles and notes about business intelligence, data modeling and analytics, in English (root) and Portuguese (`/pt`).
 
-Built with [Astro](https://astro.build), MDX and React islands. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`; pull requests run the same build, which `main` requires to pass.
+Built with [Astro](https://astro.build), MDX and React islands. Deployed to Cloudflare Pages (project `ericramos`) on every push to `main`, and every pull request gets a preview URL. `.github/workflows/ci.yml` runs the same build on pull requests, and `main` requires it to pass.
 
 ## Run locally
 
