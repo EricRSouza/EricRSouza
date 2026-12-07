@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-11-20 00:00:00",
+  "exportTime": "2026-12-07 00:00:00",
   "containerVersion": {
     "path": "accounts/0/containers/0/versions/0",
     "accountId": "0",
@@ -31,18 +31,28 @@
           }
         ],
         "firingTriggerId": [
-          "2147479573"
+          "2147479573",
+          "102"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "NOT_SET"
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "TEMPLATE",
+                "value": "analytics_storage"
+              }
+            ]
+          }
         }
       },
       {
         "accountId": "0",
         "containerId": "0",
         "tagId": "202",
-        "name": "GA4 - Event - site events",
+        "name": "GA4 - Event - contact_click",
         "type": "gaawe",
         "parameter": [
           {
@@ -53,7 +63,7 @@
           {
             "type": "TEMPLATE",
             "key": "eventName",
-            "value": "{{Event}}"
+            "value": "contact_click"
           },
           {
             "type": "TEMPLATE",
@@ -78,7 +88,53 @@
                     "value": "{{DL - method}}"
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "101"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "TEMPLATE",
+                "value": "analytics_storage"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "205",
+        "name": "GA4 - Event - feed_filter",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "feed_filter"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "{{GA4 Measurement ID}}"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
               {
                 "type": "MAP",
                 "map": [
@@ -113,11 +169,20 @@
           }
         ],
         "firingTriggerId": [
-          "101"
+          "103"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "NOT_SET"
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "TEMPLATE",
+                "value": "analytics_storage"
+              }
+            ]
+          }
         }
       },
       {
@@ -178,11 +243,11 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "101",
-        "name": "Event - site events",
+        "name": "Event - contact_click",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "MATCH_REGEX",
+            "type": "EQUALS",
             "parameter": [
               {
                 "type": "TEMPLATE",
@@ -192,7 +257,31 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(contact_click|feed_filter)$"
+                "value": "contact_click"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "103",
+        "name": "Event - feed_filter",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "feed_filter"
               }
             ]
           }
@@ -391,6 +480,18 @@
         "containerId": "0",
         "type": "PAGE_PATH",
         "name": "Page Path"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "PAGE_HOSTNAME",
+        "name": "Page Hostname"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "REFERRER",
+        "name": "Referrer"
       }
     ]
   }

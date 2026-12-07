@@ -1,5 +1,11 @@
 ---
-/** Privacy notice, shared by `/privacy/` and `/pt/privacy/`. Keep it in sync with the tags in the GTM container (`gtm/`). */
+/**
+ * Privacy notice, shared by `/privacy/` and `/pt/privacy/`.
+ * It describes what the published GTM container and the GA4/Clarity settings really do, not only this repo:
+ * when a tag, a consent rule or a provider setting changes (see `gtm/README.md`), update both languages and `updated`.
+ * Cloudflare Web Analytics is not in this repo either: Cloudflare injects its script at the edge
+ * (dashboard: Web Analytics, automatic setup, "excluding visitor data in the EU").
+ */
 import Base from '../layouts/Base.astro';
 import { contact, path, ui, type Lang } from '../i18n';
 
@@ -7,51 +13,157 @@ interface Props {
   lang: Lang;
 }
 
+/** A heading followed by paragraphs, an optional bullet list, then optional closing paragraphs. */
+interface Section {
+  heading: string;
+  body?: string[];
+  list?: string[];
+  after?: string[];
+}
+
 const { lang } = Astro.props;
 
-const text = {
+const text: { title: string; updated: string; sections: Section[] } = {
   en: {
     title: 'What this site collects, and why.',
+    updated: 'Last updated on 7 December 2026.',
     sections: [
-      [
-        'Your choice comes first',
-        'Analytics and marketing cookies stay off until you accept them in the bar. You can change your mind at any time with “Cookie settings” at the bottom of every page.',
-      ],
-      [
-        'Analytics',
-        'With your consent, Google Analytics 4 counts visits, pages read, where visitors come from and clicks on contact links, and Microsoft Clarity records clicks, scrolling and anonymised session replays to show where the site is hard to use. Form fields and text you type are masked. Without consent, these tools only receive cookieless, aggregated signals.',
-      ],
-      [
-        'Marketing',
-        'External campaign tags only use cookies if you explicitly accept marketing.',
-      ],
-      [
-        'What I do not do',
-        'I don’t sell data, I don’t build profiles of individual visitors, and I don’t combine this data with anything else. Retention and processing follow each provider’s terms (Google, Microsoft, Meta, LinkedIn).',
-      ],
-      ['Questions', `Write to ${contact.email} to ask about or request deletion of data related to you.`],
+      {
+        heading: 'Who is responsible',
+        body: [
+          'This is the personal site of Eric Ramos Souza, who decides what is collected here (the “controller” under Brazil’s data protection law, the LGPD). The site has no accounts, comments or forms, so it never asks for your name or email.',
+          'I don’t sell data and I don’t try to find out who any visitor is. I look at totals and anonymous recordings to see what gets read and where the site is hard to use.',
+        ],
+      },
+      {
+        heading: 'What runs depends on where you are',
+        body: [
+          'Outside the European Economic Area, the United Kingdom and Switzerland, Brazil included, this site shows no cookie bar. Google Analytics and Microsoft Clarity, described below, run on every visit, and this page is the notice. The site has no switch to turn them off; your browser can block them, and your rights at the end of this page still apply.',
+          'In the European Economic Area, the United Kingdom and Switzerland, neither runs until you click Accept in the bar at the bottom of the page, and declining takes one click, the same as accepting. Your choice is saved in your browser’s local storage, and you can change it at any time with “Cookie settings” at the bottom of every page. If you decline after accepting, the site deletes its own cookies; the ones Microsoft set on its own domains stay in your browser until you clear them.',
+          'The country comes from Cloudflare, which reads it from your IP address. If it cannot be read, the stricter rule applies.',
+        ],
+      },
+      {
+        heading: 'On every visit, everywhere',
+        body: ['These run for every visitor and set no cookies:'],
+        list: [
+          'Cloudflare hosts the site and, like any web server, sees your IP address, your browser and the pages you request, to deliver the site and keep it secure.',
+          'Cloudflare Web Analytics counts page views and measures how fast pages load. Cloudflare adds a small script that sends the page address, the site you came from, load timings and your browser and operating system, and Cloudflare notes the country of your request. Every page load gets a new random ID. It sets no cookies and stores nothing in your browser, and it is not loaded for visitors in the European Union.',
+        ],
+      },
+      {
+        heading: 'Measurement and session recordings',
+        body: [
+          'These run on every visit outside the European Economic Area, the United Kingdom and Switzerland, and there only after you accept:',
+        ],
+        list: [
+          'Google Tag Manager is the script that loads the other two. It sets no cookies and keeps no visitor data itself, but your browser downloads it from Google, which sees your IP address and browser in that request.',
+          'Google Analytics 4 sets the cookies _ga and _ga_<ID>, for up to 2 years, to recognise the same browser across pages and visits. It records the pages you view, where you came from, scrolling to the end of a page, file downloads, clicks on outbound links, on contact links and on the blog filters, and your browser, device, language and approximate location. I use it only for my own statistics: “Google signals” is switched off, no Google Ads account is linked to this property, and the site tells Google that advertising use is not allowed.',
+          'Microsoft Clarity records clicks, scrolling and mouse movement as a session replay, and builds heatmaps from them. Anything typed into a field is masked. It sets the cookies _clck (1 year) and _clsk (1 day) to join pages into one session and recognise a returning browser. Microsoft also sets cookies of its own on clarity.ms and bing.com, such as CLID and MUID. The site tells Clarity that advertising use is not allowed, but Microsoft handles those cookies under its own terms.',
+        ],
+        after: ['None of them tells me who you are.'],
+      },
+      {
+        heading: 'Embedded reports',
+        body: [
+          'Some posts embed an interactive Power BI report served by Microsoft. On larger screens it loads by itself as you read the post; on phones, only after you tap “Load interactive report”. Once it loads, Microsoft receives your IP address and browser details and may set its own cookies, wherever you are and whatever you chose in the bar.',
+        ],
+      },
+      {
+        heading: 'How long it is kept',
+        list: [
+          'Your choice in the bar: in your browser, until you change it or clear the site’s data.',
+          'Cloudflare Web Analytics: up to 6 months.',
+          'Google Analytics: visit-level data for up to 14 months; aggregated reports do not expire.',
+          'Microsoft Clarity: recordings for 30 days; heatmap data and a small sample of recordings for up to 9 months.',
+        ],
+      },
+      {
+        heading: 'Legal basis and where the data goes',
+        body: [
+          'In the European Economic Area, the United Kingdom and Switzerland, Google Analytics and Clarity rely on your consent, which you can withdraw at any time in “Cookie settings”.',
+          'Elsewhere, they rely on my legitimate interest (LGPD, art. 7, IX) in knowing whether the site is read and where it is hard to use. Hosting and Cloudflare Web Analytics rely on the same legitimate interest, everywhere.',
+          'Google, Microsoft and Cloudflare process this data on servers outside Brazil, including in the United States, under their own privacy terms.',
+        ],
+      },
+      {
+        heading: 'Your rights',
+        body: [
+          `You can ask whether I hold data about you, get a copy, have it corrected or deleted, withdraw your consent, and object to the measurement and the recordings. Write to ${contact.email}. Nothing here carries your name, so I can only find your data in Google Analytics with the value of your _ga cookie: include it in the request. Clarity has no per-visitor deletion, so its recordings expire on the schedule above.`,
+          'You can also complain to Brazil’s data protection authority, the ANPD.',
+        ],
+      },
     ],
   },
   pt: {
     title: 'O que este site coleta, e por quê.',
+    updated: 'Atualizado em 7 de dezembro de 2026.',
     sections: [
-      [
-        'Sua escolha vem primeiro',
-        'Cookies de análise e de marketing ficam desligados até você aceitá-los na barra de preferências. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”, no rodapé de todas as páginas.',
-      ],
-      [
-        'Análise',
-        'Com seu consentimento, o Google Analytics 4 conta visitas, páginas lidas, a origem do acesso e cliques nos links de contato, e o Microsoft Clarity registra cliques, rolagem e gravações anonimizadas de sessão para mostrar onde o site é difícil de usar. Campos de formulário e textos digitados são mascarados. Sem consentimento, essas ferramentas recebem apenas sinais agregados, sem cookies.',
-      ],
-      [
-        'Marketing',
-        'Tags de medição de campanhas externas só utilizam cookies se você aceitar explicitamente essa opção.',
-      ],
-      [
-        'O que eu não faço',
-        'Não vendo dados, não monto perfis de visitantes individuais e não cruzo esses dados com outras fontes. Retenção e tratamento seguem os termos de cada fornecedor (Google, Microsoft, Meta, LinkedIn).',
-      ],
-      ['Dúvidas', `Escreva para ${contact.email} para perguntar sobre dados relacionados a você ou pedir que sejam apagados.`],
+      {
+        heading: 'Quem é o responsável',
+        body: [
+          'Este é o site pessoal de Eric Ramos Souza, que decide o que é coletado aqui (o “controlador”, nos termos da LGPD). O site não tem contas, comentários nem formulários, então nunca pede seu nome ou e-mail.',
+          'Não vendo dados e não tento descobrir quem é cada visitante. Olho totais e gravações anônimas para entender o que é lido e onde o site é difícil de usar.',
+        ],
+      },
+      {
+        heading: 'O que funciona depende de onde você está',
+        body: [
+          'Fora do Espaço Econômico Europeu, do Reino Unido e da Suíça, inclusive no Brasil, este site não mostra barra de cookies. O Google Analytics e o Microsoft Clarity, descritos abaixo, funcionam em toda visita, e esta página é o aviso. O site não tem um botão para desligá-los; seu navegador pode bloqueá-los, e os seus direitos, no fim desta página, continuam valendo.',
+          'No Espaço Econômico Europeu, no Reino Unido e na Suíça, nenhum dos dois funciona até você clicar em Aceitar na barra no rodapé da página, e recusar leva um clique, igual a aceitar. Sua escolha fica salva no armazenamento local do navegador, e você pode mudá-la a qualquer momento em “Preferências de cookies”, no rodapé de todas as páginas. Se você recusar depois de ter aceitado, o site apaga os cookies dele; os que a Microsoft gravou nos domínios dela ficam no seu navegador até você limpá-los.',
+          'O país vem da Cloudflare, que o identifica pelo seu endereço IP. Se não for possível identificá-lo, vale a regra mais restrita.',
+        ],
+      },
+      {
+        heading: 'Em toda visita, em qualquer lugar',
+        body: ['Isto funciona para todo visitante e não grava cookies:'],
+        list: [
+          'A Cloudflare hospeda o site e, como qualquer servidor web, vê seu endereço IP, seu navegador e as páginas que você pede, para entregar o site e mantê-lo seguro.',
+          'O Cloudflare Web Analytics conta as páginas vistas e mede a velocidade de carregamento. A Cloudflare insere um pequeno script que envia o endereço da página, o site de onde você veio, os tempos de carregamento e seu navegador e sistema operacional, e a Cloudflare anota o país da sua requisição. Cada página carregada recebe um novo ID aleatório. Ele não grava cookies nem guarda nada no seu navegador, e não é carregado para visitantes na União Europeia.',
+        ],
+      },
+      {
+        heading: 'Medição e gravações de sessão',
+        body: [
+          'Isto funciona em toda visita fora do Espaço Econômico Europeu, do Reino Unido e da Suíça, e lá só depois que você aceita:',
+        ],
+        list: [
+          'O Google Tag Manager é o script que carrega os outros dois. Ele não grava cookies nem guarda dados de visitantes, mas seu navegador o baixa do Google, que vê seu endereço IP e seu navegador nessa requisição.',
+          'O Google Analytics 4 grava os cookies _ga e _ga_<ID>, por até 2 anos, para reconhecer o mesmo navegador entre páginas e visitas. Ele registra as páginas vistas, de onde você veio, a rolagem até o fim da página, downloads de arquivos, cliques em links externos, nos links de contato e nos filtros do blog, além de navegador, dispositivo, idioma e localização aproximada. Uso isso só para minhas próprias estatísticas: o “Google signals” está desligado, não há conta do Google Ads vinculada a esta propriedade, e o site avisa ao Google que o uso para publicidade não está permitido.',
+          'O Microsoft Clarity registra cliques, rolagem e movimento do mouse como uma gravação de sessão e monta mapas de calor com isso. Tudo o que for digitado em um campo é mascarado. Ele grava os cookies _clck (1 ano) e _clsk (1 dia) para unir as páginas em uma sessão e reconhecer um navegador que volta. A Microsoft também grava cookies próprios em clarity.ms e bing.com, como CLID e MUID. O site avisa ao Clarity que o uso para publicidade não está permitido, mas a Microsoft trata esses cookies conforme os termos dela.',
+        ],
+        after: ['Nenhum deles me diz quem você é.'],
+      },
+      {
+        heading: 'Relatórios incorporados',
+        body: [
+          'Alguns posts incorporam um relatório interativo do Power BI, servido pela Microsoft. Em telas maiores ele carrega sozinho enquanto você lê o post; no celular, só depois de você tocar em “Carregar relatório interativo”. Quando ele carrega, a Microsoft recebe seu endereço IP e dados do navegador e pode gravar cookies próprios, esteja você onde estiver e seja qual for sua escolha na barra.',
+        ],
+      },
+      {
+        heading: 'Por quanto tempo fica guardado',
+        list: [
+          'Sua escolha na barra: no seu navegador, até você mudá-la ou limpar os dados do site.',
+          'Cloudflare Web Analytics: até 6 meses.',
+          'Google Analytics: dados no nível da visita por até 14 meses; relatórios agregados não expiram.',
+          'Microsoft Clarity: gravações por 30 dias; dados de mapas de calor e uma pequena amostra das gravações por até 9 meses.',
+        ],
+      },
+      {
+        heading: 'Base legal e para onde os dados vão',
+        body: [
+          'No Espaço Econômico Europeu, no Reino Unido e na Suíça, o Google Analytics e o Clarity têm como base o seu consentimento, que você pode retirar a qualquer momento em “Preferências de cookies”.',
+          'No resto do mundo, eles têm como base o meu legítimo interesse (LGPD, art. 7º, IX) em saber se o site é lido e onde ele é difícil de usar. A hospedagem e o Cloudflare Web Analytics têm como base o mesmo legítimo interesse, em qualquer lugar.',
+          'Google, Microsoft e Cloudflare tratam esses dados em servidores fora do Brasil, inclusive nos Estados Unidos, conforme os termos de privacidade de cada um.',
+        ],
+      },
+      {
+        heading: 'Seus direitos',
+        body: [
+          `Você pode perguntar se tenho dados sobre você, pedir uma cópia, pedir correção ou exclusão, retirar seu consentimento e se opor à medição e às gravações. Escreva para ${contact.email}. Nada aqui leva o seu nome, então só consigo achar seus dados no Google Analytics com o valor do seu cookie _ga: inclua-o no pedido. O Clarity não permite excluir os dados de um único visitante, então as gravações dele expiram nos prazos acima.`,
+          'Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).',
+        ],
+      },
     ],
   },
 }[lang];
@@ -61,12 +173,25 @@ const text = {
   <section class="page-shell container privacy-page">
     <div class="page-intro">
       <h1>{text.title}</h1>
+      <p class="page-description">{text.updated}</p>
     </div>
     {
-      text.sections.map(([heading, body]) => (
+      text.sections.map(({ heading, body = [], list, after = [] }) => (
         <>
           <h2>{heading}</h2>
-          <p class="page-description">{body}</p>
+          {body.map((paragraph) => (
+            <p class="page-description">{paragraph}</p>
+          ))}
+          {list && (
+            <ul class="page-description">
+              {list.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {after.map((paragraph) => (
+            <p class="page-description">{paragraph}</p>
+          ))}
         </>
       ))
     }

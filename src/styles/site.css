@@ -1389,6 +1389,10 @@ h3 {
   color: var(--ink);
 }
 
+.footer-links button[hidden] {
+  display: none;
+}
+
 /* ---------------------------------------------------------------
    Inner Pages: Listing, Projects, Lab Feed, About, Privacy, 404
    --------------------------------------------------------------- */
@@ -2664,7 +2668,7 @@ th:first-child {
 }
 
 /* ---------------------------------------------------------------
-   Slim Consent Bar (Unobtrusive, Equal-Weight Reject / Accept)
+   Slim Consent Bar (shown only in opt-in countries; equal-weight Decline / Accept)
    --------------------------------------------------------------- */
 .consent {
   position: fixed;
@@ -2735,46 +2739,6 @@ th:first-child {
   color: var(--ink);
 }
 
-.consent details {
-  margin-block-start: 10px;
-  padding-block-start: 8px;
-  border-block-start: 1px solid var(--rule);
-}
-
-.consent summary {
-  color: var(--pine);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  padding-block: 4px;
-}
-
-.consent label {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-block-start: 10px;
-  color: var(--ink-muted);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  cursor: pointer;
-}
-
-.consent label input {
-  margin-block-start: 2px;
-  inline-size: 18px;
-  block-size: 18px;
-  accent-color: var(--pine);
-}
-
-.consent label strong {
-  display: block;
-  color: var(--ink);
-}
-
-.consent details .button {
-  margin-block-start: 12px;
-}
-
 /* Privacy */
 .privacy-page h2 {
   font-size: 1.35rem;
@@ -2783,6 +2747,15 @@ th:first-child {
 
 .privacy-page h2 + .page-description {
   margin-block-start: 10px;
+}
+
+.privacy-page ul.page-description {
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
+.privacy-page li + li {
+  margin-block-start: 8px;
 }
 
 /* ---------------------------------------------------------------
@@ -2936,8 +2909,7 @@ th:first-child {
   .case-tags a,
   .footer-links a,
   .footer-links button,
-  .data-details summary,
-  .consent summary {
+  .data-details summary {
     min-block-size: 44px;
   }
 }

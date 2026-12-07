@@ -1,7 +1,9 @@
 ---
 /**
- * Slim consent bar plus the script that loads Google Tag Manager. Rendered by Base on every page when `gtmId` is set.
- * Any footer button with `data-consent-open` reopens the bar.
+ * Loads Google Tag Manager, and shows the consent bar where the law asks for opt-in. Rendered by Base on every page when `gtmId` is set.
+ * Outside opt-in countries (see `needsOptIn` in `src/consent.ts`) there is no bar: GTM loads on every visit.
+ * In opt-in countries the bar offers "Accept" and "Decline", GTM loads only after "Accept",
+ * and the footer button with `data-consent-open` reopens the bar.
  * Clicks on elements with `data-track="<event>"` push that event to the dataLayer, with each
  * `data-track-<param>` attribute as a snake_case parameter.
  */
@@ -34,23 +36,20 @@ const t = ui[lang].consent;
       </button>
     </div>
   </div>
-
-  <details>
-    <summary>{t.choose}</summary>
-    <label>
-      <input type="checkbox" name="analytics" />
-      <span><strong>{t.analytics}</strong>{t.analyticsHint}</span>
-    </label>
-    <label>
-      <input type="checkbox" name="ads" />
-      <span><strong>{t.ads}</strong>{t.adsHint}</span>
-    </label>
-    <button type="button" class="button small ghost" data-consent="save">{t.save}</button>
-  </details>
 </section>
 
 <script>
-  import { googleConsent, gtmId, layerConsent, parseChoice, storageKey, type Choice } from '../consent';
+  import {
+    googleConsent,
+    gtmId,
+    layerConsent,
+    needsOptIn,
+    parseChoice,
+    parseCountry,
+    storageKey,
+    storeChoice,
+    tagsAllowed,
+  } from '../consent';
 
   const w = window as Window & { dataLayer?: unknown[] };
   const dataLayer = (w.dataLayer ??= []);
@@ -59,32 +58,21 @@ const t = ui[lang].consent;
     dataLayer.push(arguments);
   }
 
-  let stored: Choice | null = null;
+  let stored: boolean | null = null;
   try {
     stored = parseChoice(localStorage.getItem(storageKey));
   } catch {
     // Storage blocked: behave as if no choice was made.
   }
 
-  // Consent defaults must be in the dataLayer before GTM loads.
-  gtag('consent', 'default', googleConsent({ analytics: false, ads: false }));
-  if (stored) gtag('consent', 'update', googleConsent(stored));
-  dataLayer.push(layerConsent(stored ?? { analytics: false, ads: false }));
-  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  const loader = document.createElement('script');
-  loader.async = true;
-  loader.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
-  document.head.append(loader);
+  /** True once GTM was added to this page; it cannot be unloaded, only left out of the next page load. */
+  let loaded = false;
 
   const banner = document.getElementById('consent')!;
-  const box = (name: keyof Choice) => banner.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
   let lastTrigger: HTMLElement | null = null;
 
-  function open(choice: Choice | null, trigger: HTMLElement | null = null) {
+  function open(trigger: HTMLElement | null = null) {
     lastTrigger = trigger;
-    box('analytics').checked = choice?.analytics ?? false;
-    box('ads').checked = choice?.ads ?? false;
-    banner.querySelector('details')!.open = Boolean(choice);
     banner.hidden = false;
     if (trigger) banner.focus();
   }
@@ -96,23 +84,49 @@ const t = ui[lang].consent;
     target?.focus();
   }
 
-  function save(choice: Choice) {
+  /** Adds GTM to the page with measurement allowed and advertising denied. */
+  function loadTags() {
+    if (loaded) return;
+    loaded = true;
+    // The consent state must be in the dataLayer before GTM loads.
+    gtag('consent', 'default', googleConsent);
+    dataLayer.push(layerConsent);
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+    document.head.append(loader);
+  }
+
+  /** Expires this site's cookies whose name starts with one of `prefixes`, on the host and on each parent domain. */
+  function dropCookies(prefixes: string[]) {
+    const labels = location.hostname.split('.');
+    const domains = ['', ...labels.map((_, i) => `; domain=.${labels.slice(i).join('.')}`)];
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0];
+      if (!prefixes.some((prefix) => name.startsWith(prefix))) continue;
+      for (const domain of domains) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    }
+  }
+
+  function save(accepted: boolean) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(choice));
+      localStorage.setItem(storageKey, storeChoice(accepted));
     } catch {
       // Not persisted; the choice still applies to this page.
     }
-    stored = choice;
-    gtag('consent', 'update', googleConsent(choice));
-    dataLayer.push({ event: 'consent_update', ...layerConsent(choice) });
+    stored = accepted;
+    // Tags already running keep sending from this page, so start it again without them.
+    // Their cookies are removed by `start` on that next load: removed here, the tags would write them back on the way out.
+    if (!accepted && loaded) return location.reload();
+    if (accepted) loadTags();
     close();
   }
 
   banner.addEventListener('click', (event) => {
     const action = (event.target as Element).closest<HTMLElement>('[data-consent]')?.dataset.consent;
-    if (action === 'accept') save({ analytics: true, ads: true });
-    if (action === 'reject') save({ analytics: false, ads: false });
-    if (action === 'save') save({ analytics: box('analytics').checked, ads: box('ads').checked });
+    if (action === 'accept') save(true);
+    if (action === 'reject') save(false);
     if (action === 'close') close();
   });
 
@@ -120,12 +134,10 @@ const t = ui[lang].consent;
     if (event.key === 'Escape' && !banner.hidden) close();
   });
 
-  if (!stored) open(null);
-
   document.addEventListener('click', (event) => {
     const target = event.target as Element;
     const trigger = target.closest<HTMLElement>('[data-consent-open]');
-    if (trigger) return open(stored, trigger);
+    if (trigger) return open(trigger);
 
     const el = target.closest<HTMLElement>('[data-track]');
     if (!el) return;
@@ -134,4 +146,29 @@ const t = ui[lang].consent;
       .map(([key, value]) => [key.slice('track'.length).replace(/[A-Z]/g, (c, i) => (i ? '_' : '') + c.toLowerCase()), value]);
     dataLayer.push({ event: el.dataset.track, ...Object.fromEntries(params) });
   });
+
+  /** Visitor's country as Cloudflare sees it; null when the lookup fails (for example on a local dev server). */
+  async function country(): Promise<string | null> {
+    try {
+      const response = await fetch('/cdn-cgi/trace', { signal: AbortSignal.timeout(2000) });
+      return response.ok ? parseCountry(await response.text()) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Picks the regime for the visitor's country: load the tags, or ask first. */
+  async function start() {
+    const optIn = needsOptIn(await country());
+    // The settings button only makes sense where there is a choice, or to undo one made earlier.
+    if (optIn || stored !== null) {
+      for (const button of document.querySelectorAll<HTMLElement>('[data-consent-open]')) button.hidden = false;
+    }
+    if (tagsAllowed(stored, optIn)) return loadTags();
+    // Cookies found while the tags are off are leftovers from before the visitor declined.
+    dropCookies(['_ga', '_clck', '_clsk']);
+    if (stored === null) open();
+  }
+
+  void start();
 </script>
