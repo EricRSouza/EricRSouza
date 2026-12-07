@@ -48,7 +48,7 @@ Projects use the case-study layout (media, "At a glance", body); articles and no
 | `src/components/` | Page bodies shared by both languages (home, blog, post, about) |
 | `src/react/` | React components: icons, project illustrations, revenue explorer |
 | `src/lib/analytics.ts` | Synthetic dataset and margin maths behind the explorer (tested in `tests/`) |
-| `src/pages/` | Thin routes for `/` and `/pt/`, RSS, the CSV download and redirects from the old site |
+| `src/pages/` | Thin routes for `/` and `/pt/`, RSS and the CSV download |
 | `src/styles/site.css` | All styles |
 | `src/consent.ts`, `src/components/Tracking.astro` | GTM container ID, consent banner (Consent Mode v2) and click events |
 | `gtm/` | Importable GTM container (GA4, Clarity) and setup steps |
