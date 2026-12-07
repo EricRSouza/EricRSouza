@@ -1,21 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { googleConsent, layerConsent, parseChoice } from '../src/consent.ts';
+import { googleConsent, needsOptIn, parseChoice, parseCountry, storeChoice, tagsAllowed } from '../src/consent.ts';
 
-test('analytics-only consent keeps every ad signal denied', () => {
-  const choice = { analytics: true, ads: false };
-  assert.deepEqual(googleConsent(choice), {
-    analytics_storage: 'granted',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  assert.deepEqual(layerConsent(choice), { consent_analytics: 'granted', consent_ads: 'denied' });
+test('advertising signals are never granted', () => {
+  const { analytics_storage, ...ads } = googleConsent;
+  assert.equal(analytics_storage, 'granted');
+  assert.deepEqual(new Set(Object.values(ads)), new Set(['denied']));
 });
 
-test('stored choice round-trips; anything malformed shows the banner again', () => {
-  assert.deepEqual(parseChoice(JSON.stringify({ analytics: false, ads: true })), { analytics: false, ads: true });
-  for (const raw of [null, '', 'not json', 'null', '"yes"', '{"analytics":"true","ads":false}', '{"analytics":true}']) {
+test('stored choice round-trips; anything else, including the old format, asks again', () => {
+  assert.equal(parseChoice(storeChoice(true)), true);
+  assert.equal(parseChoice(storeChoice(false)), false);
+  for (const raw of [null, '', 'true', '{"analytics":true,"ads":false}']) {
     assert.equal(parseChoice(raw), null, String(raw));
   }
+});
+
+test('country comes from the Cloudflare trace; Europe and unknown countries need opt-in', () => {
+  assert.equal(parseCountry('fl=1\nh=example.com\nloc=BR\ntls=TLSv1.3\n'), 'BR');
+  assert.equal(parseCountry('<!doctype html><title>404</title>'), null);
+  for (const country of ['DE', 'GB', 'CH', 'NO', null]) assert.equal(needsOptIn(country), true, String(country));
+  for (const country of ['BR', 'US']) assert.equal(needsOptIn(country), false, country);
+});
+
+test('tags load without asking outside opt-in countries, and a stored choice always wins', () => {
+  assert.equal(tagsAllowed(null, false), true);
+  assert.equal(tagsAllowed(null, true), false);
+  assert.equal(tagsAllowed(true, true), true);
+  assert.equal(tagsAllowed(false, false), false);
 });

@@ -167,7 +167,8 @@ const ogImage = new URL(`/social-card-${lang}.png`, Astro.site);
         <span>{t.footer}</span>
         <span class="footer-links">
           <a href={path(lang, '/privacy/')}>{t.privacy}</a>
-          {gtmId && <button type="button" data-consent-open>{t.consent.settings}</button>}
+          {/* Tracking shows this only where the visitor has a choice to make. */}
+          {gtmId && <button type="button" data-consent-open hidden>{t.consent.settings}</button>}
         </span>
         <span class="mono">© {new Date().getFullYear()} Eric Ramos Souza</span>
       </div>
