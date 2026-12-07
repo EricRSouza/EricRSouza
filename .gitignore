@@ -13,9 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
-.env
-.env.production
+# environment variables (any .env file; .env.example is the committed template)
+.env*
+!.env.example
 
 # macOS-specific files
 .DS_Store
